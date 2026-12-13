@@ -67,3 +67,30 @@
     window.gtag('event', t + '_click', { link_location: a.getAttribute('data-where') || 'other', page_path: location.pathname });
   });
 })();
+
+/* Forms marked data-ajax send without leaving the page; without JS they post normally. */
+(function () {
+  if (!window.fetch || !window.FormData) return;
+  document.querySelectorAll('form[data-ajax]').forEach(function (form) {
+    var btn = form.querySelector('[type=submit]'), err = form.querySelector('.form-error'), label = btn ? btn.textContent : '';
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (err) err.hidden = true;
+      if (btn) { btn.disabled = true; btn.textContent = form.getAttribute('data-sending') || label; }
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (r) {
+        if (!r.ok) throw new Error('Formspree ' + r.status);
+        var done = document.createElement('p'); done.className = 'form-done'; done.setAttribute('role', 'status'); done.tabIndex = -1;
+        done.textContent = form.getAttribute('data-done'); form.replaceWith(done); done.focus();
+        if (typeof window.gtag === 'function') {
+          var lab = form.getAttribute('data-label') || 'form';
+          window.gtag('event', 'conversion', { send_to: 'G-ZNKNB3BL2D', event_category: 'form', event_label: lab });
+          window.gtag('event', 'generate_lead', { form_name: lab, page_path: location.pathname });
+        }
+      }).catch(function () {
+        if (err) err.hidden = false;
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      });
+    });
+  });
+})();

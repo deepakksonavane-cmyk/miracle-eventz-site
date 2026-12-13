@@ -59,5 +59,23 @@
    "In one engagement, a family had been quoted ₹7.5 lakh elsewhere and had a ₹4 lakh budget; a site visit showed how the property's own trees and lighting could do the visual work, and the brief was delivered in full.",
    "In one engagement, a site visit showed how the property's own trees and lighting could do much of the visual work, and the brief was delivered in full."
   ]
- ]
+ ],
+ "_code": "Code-only changes (no visible wording): the services-hub photo slider stops autoplay for reduced motion and pauses on hover or keyboard focus. The hub's own slider stylesheet inside the page (red dots and red hover, 10 px dots) is removed; the shared slider styles replace it.",
+ "event-management-company-chhatrapati-sambhajinagar.html": [
+  [
+   "        show(0); restart();\n      })();",
+   "        show(0);\n        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;\n        if (!still) { restart(); box.addEventListener('mouseenter', function () { clearInterval(timer); }); box.addEventListener('mouseleave', restart); box.addEventListener('focusin', function () { clearInterval(timer); }); }\n      })();"
+  ],
+  [
+   "\n    <style>\n      .gal { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: #000; margin: 12px 0 8px; }\n      .gal-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }\n      .gal-slide.active { opacity: 1; }\n      .gal-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }\n      .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer; background: rgba(0,0,0,.45); color: #fff; font-size: 20px; line-height: 1; }\n      .gal-nav:hover, .gal-nav:focus-visible { background: #E31C23; outline: none; }\n      .gal-prev { left: 8px; } .gal-next { right: 8px; }\n      .gal-dots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }\n      .gal-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: #999; opacity: .5; }\n      .gal-dot.active { background: #E31C23; opacity: 1; }\n    </style>",
+   ""
+  ]
+ ],
+ "contact.html": [
+  [
+   "<li>Anything already arranged</li></ul>\n</div></section>",
+   "<li>Anything already arranged</li></ul>\n</div></section>\n<section id=\"message\"><div class=\"wrap narrow\">\n  <h2>Send us a message</h2>\n  <form class=\"msg-form\" action=\"https://formspree.io/f/mjyvvplb\" method=\"POST\" data-ajax data-label=\"contact_form\" data-sending=\"Sending…\" data-done=\"Thanks — your message is in. A planner will reply within one business day.\">\n    <input type=\"hidden\" name=\"_subject\" value=\"New Contact Form Submission - Miracle Eventz\">\n    <label class=\"field\" for=\"c-name\">Name<input id=\"c-name\" name=\"name\" autocomplete=\"name\" required></label>\n    <label class=\"field\" for=\"c-email\">Email<input id=\"c-email\" name=\"email\" type=\"email\" autocomplete=\"email\" required></label>\n    <label class=\"field\" for=\"c-msg\">Message<textarea id=\"c-msg\" name=\"message\" rows=\"5\" required placeholder=\"Tell us a bit about your event...\"></textarea></label>\n    <p class=\"form-error\" role=\"alert\" hidden>Something went wrong sending your message — please try again, or email us directly.</p>\n    <button type=\"submit\" class=\"btn primary\">Send message</button>\n  </form>\n</div></section>"
+  ]
+ ],
+ "_pending": "contact.html form: restores the contact form that lived inside the old single-page homepage (same endpoint, fields and wording). New heading 'Send us a message' awaits owner approval (D27)."
 }

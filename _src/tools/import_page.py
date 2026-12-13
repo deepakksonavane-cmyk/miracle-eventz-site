@@ -7,7 +7,7 @@ font preloads and the old theme link, which the shared layout replaces.
 Keeps <main> verbatim; adds class names for the design system and a breadcrumb.
 """
 import re, sys, os
-src = sys.argv[1]; crumb = sys.argv[2] if len(sys.argv) > 2 else ''; stars = sys.argv[3] if len(sys.argv) > 3 else '14'
+src = sys.argv[1]; crumb = sys.argv[2] if len(sys.argv) > 2 else ''; stars = sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith('--') else '14'
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import subprocess
 # Always import from production (origin/main), never from a page this build has already written
@@ -17,6 +17,17 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from apply_fixes import fix_text
 html = fix_text(src, html)
 head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)
+KEEP = '--keep-styles' in sys.argv
+page_css = ''
+if KEEP:  # e.g. the wedding showcase: its own design stays, limited to the page content (#main)
+    from scope_css import scope
+    own = [c for a, c in re.findall(r'<style([^>]*)>(.*?)</style>', head, re.S) if 'id=' not in a]
+    # Neutralise shared page-content styles the page was never designed with; its own rules (more specific) still win
+    RESET = ('#main>section{padding:0}#main>.hero{background:none;color:var(--plum);overflow:visible}'
+             '#main>.hero a:not(.btn){color:inherit}#main ul.tick{display:block;margin:0}'
+             '#main section.cta{color:inherit}#main section.cta>.wrap{background:none;border-radius:0;padding:0;overflow:visible;margin:0 auto}'
+             '#main .panel{margin:0}')
+    page_css = RESET + '\n' + scope('\n'.join(own))
 head = re.sub(r'<style[^>]*>.*?</style>\s*', '', head, flags=re.S)
 head = re.sub(r'<meta charset[^>]*>\s*|<meta name="viewport"[^>]*>\s*', '', head)
 head = re.sub(r'<link rel="preload"[^>]*as="font"[^>]*>\s*', '', head)
@@ -34,8 +45,16 @@ if len(sys.argv) > 2 and sys.argv[2] == '--head-only':
     open(out, 'w', encoding='utf-8').write(head + '\n')
     print('wrote head', os.path.relpath(out, root), len(head), 'chars'); raise SystemExit
 main = re.search(r'<main[^>]*>(.*?)</main>', html, re.S).group(1).strip('\n')
-main = main.replace('<div class="hero">', f'<div class="hero on-band" data-stars="{stars}">', 1)
-main = main.replace('<section class="cta">', '<section class="cta on-band">', 1)
+if not KEEP:
+    main = main.replace('<div class="hero">', f'<div class="hero on-band" data-stars="{stars}">', 1)
+    main = main.replace('<section class="cta">', '<section class="cta on-band">', 1)
+else:
+    # page scripts after </main> move to the end of the content; the old click tracker is dropped
+    # because the shared script records the same whatsapp_click / call_click events (no double counting)
+    tail = html[html.index('</main>'):html.index('</body>')]
+    for sc in re.findall(r'<script>.*?</script>', tail, re.S):
+        if "gtag('event'" in sc and 'whatsapp_click' in sc: continue
+        main += '\n' + sc
 # Tag contact links with their position so GA4 reports where clicks come from (no visible change)
 def tag_where(block, where):
     return re.sub(r'<a (?![^>]*data-where)([^>]*href="(?:https://wa\.me/|tel:|mailto:)[^"]*")', r'<a data-where="%s" \1' % where, block)
@@ -49,9 +68,13 @@ name = src[:-5] if src.endswith('.html') else src
 out = os.path.join(root, '_src', 'pages', name + '.njk')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 crumbs = f'<div class="wrap crumbs"><a href="/">Home</a> › {crumb}</div>'
+# A page's own WhatsApp message in its old mobile bar is kept in the shared bar
+m_wa = re.search(r'class="mbar"><a [^>]*href="(https://wa\.me/[^"]+)"', html)
+fm_extra = f'waHref: "{m_wa.group(1)}"\n' if m_wa else ''
 open(out, 'w', encoding='utf-8').write(
-    f"---\npermalink: {src}\n---\n{{% extends \"base.njk\" %}}\n"
+    f"---\npermalink: {src}\n{fm_extra}---\n{{% extends \"base.njk\" %}}\n"
     f"{{% block head %}}{{% raw %}}\n{head}\n{{% endraw %}}{{% endblock %}}\n"
+    + (f"{{% block pagestyle %}}{{% raw %}}<style id=\"page-own\">\n{page_css}\n</style>{{% endraw %}}{{% endblock %}}\n" if page_css else "") +
     f"{{% block crumbs %}}{crumbs}{{% endblock %}}\n"
     f"{{% block main %}}{{% raw %}}\n{main}\n{{% endraw %}}{{% endblock %}}\n")
 print('wrote', os.path.relpath(out, root), len(head), 'chars head,', len(main), 'chars main')
