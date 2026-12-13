@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% block head %}{% endblock %}
+<script>(function(){var d=document,w=window,done=0,ev=['scroll','pointerdown','keydown','mousemove','touchstart'],o={passive:true};function load(){if(done)return;done=1;ev.forEach(function(e){w.removeEventListener(e,load,o)});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZNKNB3BL2D';d.head.appendChild(s)}ev.forEach(function(e){w.addEventListener(e,load,o)});w.addEventListener('load',function(){setTimeout(load,4000)})})();</script>
 <link rel="preload" href="/fonts/fredoka-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/miracle.css">
@@ -19,5 +20,6 @@
 {% include "footer.njk" %}
 {% include "mbar.njk" %}
 <script src="/assets/miracle.js" defer></script>
+{% if pageScript %}<script src="{{ pageScript }}" defer></script>{% endif %}
 </body>
 </html>

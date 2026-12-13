@@ -7,7 +7,7 @@ font preloads and the old theme link, which the shared layout replaces.
 Keeps <main> verbatim; adds class names for the design system and a breadcrumb.
 """
 import re, sys, os
-src = sys.argv[1]; crumb = sys.argv[2]; stars = sys.argv[3] if len(sys.argv) > 3 else '14'
+src = sys.argv[1]; crumb = sys.argv[2] if len(sys.argv) > 2 else ''; stars = sys.argv[3] if len(sys.argv) > 3 else '14'
 root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import subprocess
 # Always import from production (origin/main), never from a page this build has already written
@@ -16,7 +16,19 @@ head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)
 head = re.sub(r'<style[^>]*>.*?</style>\s*', '', head, flags=re.S)
 head = re.sub(r'<meta charset[^>]*>\s*|<meta name="viewport"[^>]*>\s*', '', head)
 head = re.sub(r'<link rel="preload"[^>]*as="font"[^>]*>\s*', '', head)
-head = re.sub(r'<link rel="stylesheet" href="/assets/candy-theme\.css">\s*', '', head).strip()
+head = re.sub(r'<link rel="stylesheet" href="/assets/candy-theme\.css">\s*', '', head)
+head = re.sub(r'<!--.*?-->\s*', '', head, flags=re.S)  # developer notes are not published
+# Decision D19: the GA4 library loads after the first interaction (see base.njk); the gtag() queue stays inline
+head = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-ZNKNB3BL2D"></script>\s*', '', head).strip()
+if len(sys.argv) > 2 and sys.argv[2] == '--head-only':
+    out = os.path.join(root, '_src', 'pages', '_includes', 'heads', os.path.basename(src))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if os.path.basename(src) == 'index.html':
+        # Decision D20: the static homepage lets GA4 send its own page_view (the old single-page app sent '#route' views by hand)
+        head, n = re.subn(r"\s*// send_page_view:false because.*?gtag\('config', 'G-ZNKNB3BL2D', \{ send_page_view: false \}\);", "\n  gtag('config', 'G-ZNKNB3BL2D');", head, flags=re.S)
+        assert n == 1, 'homepage GA config not found'
+    open(out, 'w', encoding='utf-8').write(head + '\n')
+    print('wrote head', os.path.relpath(out, root), len(head), 'chars'); raise SystemExit
 main = re.search(r'<main[^>]*>(.*?)</main>', html, re.S).group(1).strip('\n')
 main = main.replace('<div class="hero">', f'<div class="hero on-band" data-stars="{stars}">', 1)
 main = main.replace('<section class="cta">', '<section class="cta on-band">', 1)
