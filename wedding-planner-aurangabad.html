@@ -185,19 +185,19 @@ dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:
 footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var(--line)}footer strong{color:var(--ink)}
 
 /* Wedding Experience Showcase (branch claude/wedding-experience-showcase) */
-.hero.wx{background:linear-gradient(135deg,#7B2FF7 0%,#D81B6A 70%,#FF6A3D 100%);color:#fff;padding:44px 0 56px}
-.hero.wx .eyebrow,.hero.wx h1{color:#fff}.hero.wx p.lead{color:rgba(255,255,255,.93)}
+.hero.wx{padding:40px 0 52px;border-bottom:1px solid var(--line)}
+.hero.wx .eyebrow{color:var(--red-deep)}.hero.wx p.lead{color:#5E4644}
 .wx-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
-.wx-hook{font-family:'Archivo','Archivo Fallback',sans-serif;font-weight:700;font-size:20px;line-height:1.35;margin:4px 0 10px;color:#FFE680}
+.wx-hook{font-family:'Archivo','Archivo Fallback',sans-serif;font-weight:700;font-size:20px;line-height:1.35;margin:4px 0 12px;color:var(--ink);padding-left:14px;border-left:4px solid var(--red)}
 .wx-trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.wx-trust li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:14px}
+.wx-trust li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink)}
 .wx-stack{position:relative;padding-bottom:20%}
-.wx-stack figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(20,8,40,.35);background:#1a1030}
+.wx-stack figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 16px 36px rgba(26,21,18,.18);background:var(--ink)}
 .wx-stack figure img{display:block;width:100%;height:auto}
 .wx-stack .f2{position:absolute;width:60%;right:-3%;bottom:0;border:4px solid #fff}
 .tag{display:inline-block;font:700 12px/1.2 'Karla','Karla Fallback',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.tag.concept{background:#F3ECFF;color:#4B1A9E;border:1px solid #CDB6FF}
-.tag.real{background:#E3F6EC;color:#0E5C3A;border:1px solid #9AD8B7}
+.tag.concept{background:#fff;color:var(--ink);border:1px solid rgba(26,21,18,.35)}
+.tag.real{background:var(--red);color:#fff;border:1px solid var(--red-deep)}
 figure.rel{position:relative}
 figure.rel>.tag,.wx-cards .media>.tag{position:absolute;left:10px;top:10px;z-index:1}
 figcaption.wx{padding:10px 14px;font-size:14px;color:var(--mauve);background:#fff}
@@ -209,14 +209,14 @@ figcaption.wx{padding:10px 14px;font-size:14px;color:var(--mauve);background:#ff
 .wx-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:22px}
 .wx-gallery figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
 .wx-gallery figure:first-child{grid-row:span 2}
-.wx-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a1030}
-.wx-gallery figure:first-child picture{flex:1;display:block;background:#1a1030}
+.wx-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--ink)}
+.wx-gallery figure:first-child picture{flex:1;display:block;background:var(--ink)}
 .wx-gallery figure:first-child img{height:100%;aspect-ratio:auto}
 .wx-note{font-size:14px;color:var(--mauve);margin-top:12px;max-width:52em}
 .wx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 .wx-cards a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:inherit}
 .wx-cards a:hover,.wx-cards a:focus-visible{border-color:var(--red)}
-.wx-cards .media{position:relative;aspect-ratio:16/9;background:#2a0f1e}
+.wx-cards .media{position:relative;aspect-ratio:16/9;background:var(--ink)}
 .wx-cards .media img{width:100%;height:100%;object-fit:cover;display:block}
 .wx-cards .body{padding:14px 16px 18px}.wx-cards h3{font-size:19px;margin:6px 0 4px}.wx-cards p{margin:0;color:var(--mauve);font-size:15px}
 .wx-film{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-top:10px}
@@ -232,7 +232,11 @@ figcaption.wx{padding:10px 14px;font-size:14px;color:var(--mauve);background:#ff
 .wx-legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mauve);margin-top:18px}
 section[style*="--soft"] a:not(.btn):not(.card),section#delivered a:not(.btn):not(.wx-play),section[style*="--soft"] .eyebrow,section#delivered .eyebrow{color:#B8121A}
 .cta p{opacity:1}
-a:focus-visible,.btn:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
+/* Text-size red uses the site's --red-deep token for 4.5:1 contrast; filled buttons keep --red */
+a{color:var(--red-deep)}.eyebrow{color:var(--red-deep)}.btn.ghost{border-color:var(--red-deep);color:var(--red-deep)}
+.cta a{color:#fff}.cta .btn.ghost{border-color:#fff;color:#fff}.cta .btn.primary{color:var(--red-deep)}
+.wx-legend,.rev .who{color:#6A504D}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.cta a:focus-visible{outline-color:#fff}
 @media(max-width:860px){.wx-grid,.wx-film{grid-template-columns:1fr}.wx-steps{grid-template-columns:repeat(2,1fr)}.wx-cards{grid-template-columns:1fr}.wx-gallery{grid-template-columns:1fr 1fr}.wx-gallery figure:first-child{grid-column:span 2;grid-row:auto}.wx-gallery figure:first-child img{aspect-ratio:16/9}.wx-stack{padding-bottom:16%;margin-top:8px}}
 @media(max-width:480px){.wx-steps{grid-template-columns:1fr}.hero.wx{padding:28px 0 40px}.wx-hook{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wx-play .pbtn span{transition:none}}
@@ -366,7 +370,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
     <div style="margin-top:6px">More: <a href="/work/">Our work</a> &middot; <a href="/stories/">Stories from the field</a> &middot; <a href="/testimonials.html">Client reviews</a> &middot; <a href="/about.html">About</a> &middot; <a href="/contact.html">Contact</a></div>
   </div>
 </footer>
-<link rel="stylesheet" href="/assets/candy-theme.css">
+
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(!a||typeof gtag!=='function')return;var t=a.getAttribute('data-track')||(a.href.indexOf('tel:')===0?'call':'whatsapp');gtag('event',t==='call'?'call_click':'whatsapp_click',{link_location:a.getAttribute('data-where')||'other',page_path:location.pathname});});</script>
 </body>
 </html>
