@@ -12,6 +12,10 @@ root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 import subprocess
 # Always import from production (origin/main), never from a page this build has already written
 html = subprocess.check_output(['git', '-C', root, 'show', 'origin/main:' + src]).decode('utf-8')
+# Owner-approved content changes (content_fixes.json) are applied on every import, so old wording cannot come back
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from apply_fixes import fix_text
+html = fix_text(src, html)
 head = re.search(r'<head>(.*?)</head>', html, re.S).group(1)
 head = re.sub(r'<style[^>]*>.*?</style>\s*', '', head, flags=re.S)
 head = re.sub(r'<meta charset[^>]*>\s*|<meta name="viewport"[^>]*>\s*', '', head)
