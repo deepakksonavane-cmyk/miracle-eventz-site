@@ -24,26 +24,74 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    rev.forEach(function (el) {
-      if (el.getBoundingClientRect().top < w.innerHeight) el.classList.add('is-in'); else io.observe(el);
-    });
+    rev.forEach(function (el) { io.observe(el); });  // the observer also reports blocks already on screen
   }
 
-  /* 3. Founder photo parallax: desktop only, off with reduced motion */
-  var px = d.querySelectorAll('[data-parallax]');
-  if (!reduce && px.length && w.matchMedia('(min-width: 761px)').matches) {
+  /* 3. Scroll story: progress line, hero photo drift, timeline and method road that fill
+     as you read, photo chapter that travels sideways, founder parallax. One rAF loop.
+     Off with reduced motion; every section is complete without it. */
+  if (!reduce) {
+    var root = d.documentElement;
+    var progressEl = d.querySelector('.story-progress');
+    var heroPh = d.querySelector('[data-drift]');
+    var tl = d.querySelector('.timeline-cards'), tlCards = tl ? tl.querySelectorAll('.card') : [];
+    var road = d.querySelector('.path'), roadSteps = road ? road.querySelectorAll('li') : [];
+    var reelBox = d.querySelector('.field-reel'), reelTrack = reelBox && reelBox.querySelector('.reel-track');
+    var px = d.querySelectorAll('[data-parallax]');
+    var wide = w.matchMedia('(min-width: 761px)');
+    var linkedReel = function () { return reelBox && wide.matches && !reelBox.classList.contains('is-manual'); };
+    root.classList.add('story-armed');
+    if (reelBox) {
+      // a keyboard or touchpad user who moves inside the strip takes over from the scroll link
+      reelBox.addEventListener('focusin', function () { reelBox.classList.add('is-manual'); reelBox.classList.remove('is-linked'); });
+      reelBox.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { reelBox.classList.add('is-manual'); reelBox.classList.remove('is-linked'); } }, { passive: true });
+    }
+    // how far a block has travelled through the viewport: 0 as it enters at `start`, 1 at `end`
+    var through = function (el, start, end) {
+      var r = el.getBoundingClientRect(), vh = w.innerHeight;
+      var p = (vh * start - r.top) / (r.height + vh * (start - end));
+      return p < 0 ? 0 : p > 1 ? 1 : p;
+    };
     var ticking = false;
-    var run = function () {
+    var frame = function () {
       ticking = false;
-      px.forEach(function (el) {
+      var max = root.scrollHeight - w.innerHeight;
+      if (progressEl) progressEl.style.setProperty('--p', max > 0 ? (w.scrollY / max).toFixed(4) : 0);
+      if (heroPh && wide.matches) {
+        var y = Math.min(w.scrollY, 700);
+        heroPh.style.setProperty('--d1', (-y * 0.10).toFixed(1) + 'px');
+        heroPh.style.setProperty('--d2', (-y * 0.22).toFixed(1) + 'px');
+      }
+      if (tl) {
+        var f = through(tl, 0.85, 0.45);
+        tl.style.setProperty('--fill', f.toFixed(3));
+        tlCards.forEach(function (c, k) { c.classList.toggle('is-lit', f >= k / Math.max(1, tlCards.length - 1) - 0.02); });
+      }
+      if (road) {
+        var g = through(road, 0.9, 0.55);
+        road.style.setProperty('--fill', g.toFixed(3));
+        roadSteps.forEach(function (st, k) { st.classList.toggle('is-lit', g >= k / roadSteps.length); });
+      }
+      if (reelTrack) {
+        var on = linkedReel();
+        reelBox.classList.toggle('is-linked', !!on);
+        if (on) {
+          var travel = reelTrack.scrollWidth - reelBox.clientWidth;
+          var t = through(reelBox, 1, 0.1);
+          reelTrack.style.setProperty('--x', (-Math.max(0, travel) * t).toFixed(1) + 'px');
+        }
+      }
+      if (wide.matches) px.forEach(function (el) {
         var r = el.parentNode.getBoundingClientRect();
         if (r.bottom < 0 || r.top > w.innerHeight) return;
-        var p = (r.top + r.height / 2 - w.innerHeight / 2) / w.innerHeight;
-        el.style.transform = 'translateY(' + (p * -24).toFixed(1) + 'px) scale(1.08)';
+        var q = (r.top + r.height / 2 - w.innerHeight / 2) / w.innerHeight;
+        el.style.transform = 'translateY(' + (q * -24).toFixed(1) + 'px) scale(1.08)';
       });
     };
-    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
-    run();
+    var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    w.addEventListener('scroll', ask, { passive: true });
+    w.addEventListener('resize', ask);
+    ask();  // first measure on the next frame, not during start-up
   }
 
   /* 4. Seven-step quote form */

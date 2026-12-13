@@ -3,13 +3,13 @@ permalink: index.html
 currentUrl: /
 pageScript: /assets/home.js
 reel:
-  - {img: /hero-poster-sports-festival.jpg, alt: "State-Level Sports Festival, organised by Miracle Eventz", title: "State-Level Sports Festival", year: "2026", tag: real}
-  - {img: /assets/wedding/sangeet-harsh-krutika-640.jpg, alt: "Sangeet night at Harsh and Krutika's wedding, produced by Miracle Eventz", title: "Harsh & Krutika: wedding production", year: "2026", tag: real}
-  - {img: /hero-poster-welcome-procession.jpg, alt: "Grand Welcome Procession, organised by Miracle Eventz", title: "Grand Welcome Procession", year: "2026", tag: real}
-  - {img: /case-retailer-dealer-meet-1.jpg, alt: "Ambuja Cement retailer and dealer meet organised by Miracle Eventz, Aurangabad, 2010", title: "Ambuja Cement dealer meet", year: "2010", tag: archive}
-  - {img: /case-lg-branding-shoppe-launch-1.jpg, alt: "LG exhibition stall with full branding by Miracle Eventz, Aurangabad", title: "LG branding & shoppe launch", year: "circa 2011", tag: archive}
-  - {img: /case-prozone-phase-2-launch-1.jpg, alt: "Prozone Phase II launch on stage, organised by Miracle Eventz", title: "Prozone Phase II launch", year: "circa 2012", tag: archive}
-  - {img: /case-indian-idol-roadshow-2.jpg, alt: "Indian Idol 5 Roadshow, organised by Miracle Eventz", title: "Indian Idol 5 roadshow", year: "2012", tag: archive}
+  - {img: /hero-poster-sports-festival.jpg, alt: "State-Level Sports Festival, organised by Miracle Eventz", title: "State-Level Sports Festival", year: "2026", tag: real, url: /work/state-level-sports-festival.html}
+  - {img: /assets/wedding/sangeet-harsh-krutika-640.jpg, alt: "Sangeet night at Harsh and Krutika's wedding, produced by Miracle Eventz", title: "Harsh & Krutika: wedding production", year: "2026", tag: real, url: /work/harsh-krutika-wedding-film.html}
+  - {img: /hero-poster-welcome-procession.jpg, alt: "Grand Welcome Procession, organised by Miracle Eventz", title: "Grand Welcome Procession", year: "2026", tag: real, url: /work/grand-welcome-procession.html}
+  - {img: /case-retailer-dealer-meet-1.jpg, alt: "Ambuja Cement retailer and dealer meet organised by Miracle Eventz, Aurangabad, 2010", title: "Ambuja Cement dealer meet", year: "2010", tag: archive, url: /work/retailer-dealer-meet.html}
+  - {img: /case-lg-branding-shoppe-launch-1.jpg, alt: "LG exhibition stall with full branding by Miracle Eventz, Aurangabad", title: "LG branding & shoppe launch", year: "circa 2011", tag: archive, url: /work/lg-branding-and-shoppe-launch.html}
+  - {img: /case-prozone-phase-2-launch-1.jpg, alt: "Prozone Phase II launch on stage, organised by Miracle Eventz", title: "Prozone Phase II launch", year: "circa 2012", tag: archive, url: /work/prozone-phase-2-launch.html}
+  - {img: /case-indian-idol-roadshow-2.jpg, alt: "Indian Idol 5 Roadshow, organised by Miracle Eventz", title: "Indian Idol 5 roadshow", year: "2012", tag: archive, url: /work/indian-idol-5-roadshow.html}
 services:
   - {label: Weddings, url: /wedding-planner-aurangabad.html, c: c-berry, text: "Décor, stage, sangeet, rituals and on-ground coordination by one team."}
   - {label: Corporate events, url: /corporate-event-management-aurangabad.html, c: c-grape, text: "Conferences, annual meets, product launches and photo and video coverage."}
@@ -19,7 +19,7 @@ services:
   - {label: Presentations & proposals, url: /presentation-making-for-events.html, c: c-sky, text: "Presentations, concept decks and proposals, designed by the team that produces the events."}
 recent:
   - {url: /work/state-level-sports-festival.html, img: /hero-poster-sports-festival.jpg, alt: "State-Level Sports Festival, organised by Miracle Eventz", title: "State-Level Sports Festival", lead: "2026 | State-level sports & cultural festival | Two-day event, 19–20 February"}
-  - {url: /work/harsh-krutika-wedding-film.html, img: /assets/wedding/sangeet-harsh-krutika-640.jpg, alt: "Sangeet night at Harsh and Krutika's wedding, produced by Miracle Eventz", title: "Harsh & Krutika — Wedding Production", lead: "2026 | Multi-day wedding | Full production & coordination"}
+  - {url: /work/harsh-krutika-wedding-film.html, img: /assets/wedding/sangeet-harsh-krutika.jpg, alt: "Sangeet night at Harsh and Krutika's wedding, produced by Miracle Eventz", title: "Harsh & Krutika — Wedding Production", lead: "2026 | Multi-day wedding | Full production & coordination"}
   - {url: /work/grand-welcome-procession.html, img: /hero-poster-welcome-procession.jpg, alt: "Grand Welcome Procession, organised by Miracle Eventz", title: "Grand Welcome Procession", lead: "2026 | Ceremonial welcome | Dhol-tasha procession"}
 clients: ["Tata Tele Services", "LG India", "Reliance Infocomm", "Spencer's Retail", "Big Bazaar", "DOW Seeds", "Empire Mall (Prozone)", "Encompass", "Wizcraft International", "IOCL", "Ambuja Cement", "Vespa", "RK Associates", "Idea Cellular"]
 faqs:
@@ -49,9 +49,10 @@ addons: ["Catering", "Photography & Video", "Decor & Florals", "Entertainment / 
 {% block head %}{% include "heads/index.html" %}{% endblock %}
 {% block pagestyle %}<link rel="stylesheet" href="/assets/home.css">{% endblock %}
 {% block main %}
+<div class="story-progress" aria-hidden="true"><i></i></div>
 <div class="hero on-band home-hero" data-stars="28">
   <div class="wrap home-hero-grid">
-    <div>
+    <div class="hero-copy">
       <h1>Event Management in Chhatrapati Sambhajinagar (Aurangabad) since 1998</h1>
       <p class="hero-title">We plan it.<span class="script">You feel the magic.</span></p>
       <p class="lead credibility">Founded in 1998, Miracle Eventz brings experience in conceptualising, planning and managing weddings, corporate events, brand activations and public events.</p>
@@ -59,25 +60,12 @@ addons: ["Catering", "Photography & Video", "Decor & Florals", "Entertainment / 
         <a class="btn primary" href="#enquiry">Plan Your Event</a>
         <a class="btn ghost" href="/work/">See Our Work</a>
       </div>
+      <p class="hero-wa">WhatsApp <a data-where="hero" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20an%20event.">98230 25557</a> or <a data-where="hero" href="https://wa.me/919325205557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20an%20event.">93252 05557</a></p>
       <div class="hero-facts"><div>1998<span>Founded</span></div></div>
     </div>
-    <aside class="concept-showcase" aria-label="Wedding concepts and WhatsApp">
-      <p class="cs-kicker">Wedding concepts we designed</p>
-      <div class="cs-tabs"><a class="cs-tab" href="/soneri/">SONERI · Mehendi and Sangeet</a><a class="cs-tab" href="/golden-bloom/">The Golden Bloom · Reception</a><a class="cs-tab" href="/wedding-concepts/">All wedding concepts</a></div>
-      <div class="cs-tabs"><a class="cs-tab" data-where="hero" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20an%20event.">WhatsApp 98230 25557</a><a class="cs-tab" data-where="hero" href="https://wa.me/919325205557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20an%20event.">WhatsApp 93252 05557</a></div>
-    </aside>
-  </div>
-  <div class="reel" role="region" aria-label="Events we have produced">
-    <div class="reel-track">
-      {%- for pass in [1, 2] %}
-      {%- for r in reel %}
-      <figure{% if pass == 2 %} aria-hidden="true"{% endif %}>
-        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed event{% else %}From the archive{% endif %} · {{ r.year }}</span>
-        <img src="{{ r.img }}" alt="{% if pass == 1 %}{{ r.alt }}{% endif %}" width="600" height="450" loading="{% if loop.index < 4 and pass == 1 %}eager{% else %}lazy{% endif %}" decoding="async">
-        <figcaption>{{ r.title }}</figcaption>
-      </figure>
-      {%- endfor %}
-      {%- endfor %}
+    <div class="hero-photos" data-drift>
+      <a class="hp hp-1" href="/work/state-level-sports-festival.html"><img src="/hero-poster-sports-festival.jpg" alt="State-Level Sports Festival, organised by Miracle Eventz" width="540" height="960" fetchpriority="high" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>State-Level Sports Festival</span></a>
+      <a class="hp hp-2" href="/work/grand-welcome-procession.html"><img src="/hero-poster-welcome-procession.jpg" alt="Grand Welcome Procession, organised by Miracle Eventz" width="540" height="960" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>Grand Welcome Procession</span></a>
     </div>
   </div>
 </div>
@@ -89,6 +77,24 @@ addons: ["Catering", "Photography & Video", "Decor & Florals", "Entertainment / 
     <div class="services-grid">
       {%- for s in services %}
       <a class="svc {{ s.c }}" href="{{ s.url }}" data-reveal><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">See {{ s.label | lower }}</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="field" class="field">
+  <div class="wrap"><div class="split-head-row">
+    <div><div class="eyebrow">From the field</div><h2>Events we have produced</h2></div>
+    <p class="field-note">Executed events from 2026 and photographs from our archive. Open any photo for the full story.</p>
+  </div></div>
+  <div class="reel field-reel" role="region" aria-label="Events we have produced" tabindex="0">
+    <div class="reel-track">
+      {%- for r in reel %}
+      <a class="reel-item" href="{{ r.url }}">
+        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed event{% else %}From the archive{% endif %} · {{ r.year }}</span>
+        <img src="{{ r.img }}" alt="{{ r.alt }}" width="600" height="450" loading="lazy" decoding="async">
+        <span class="reel-cap">{{ r.title }}</span>
+      </a>
       {%- endfor %}
     </div>
   </div>
@@ -208,7 +214,7 @@ addons: ["Catering", "Photography & Video", "Decor & Florals", "Entertainment / 
           <a class="btn primary" href="#enquiry">Plan Your Event</a>
           <a class="btn ghost" href="/work/harsh-krutika-wedding-film.html">See Harsh &amp; Krutika's Wedding</a>
         </div>
-        <p class="wed-more"><a href="/wedding-planner-aurangabad.html">Wedding planning in Chhatrapati Sambhajinagar</a></p>
+        <p class="wed-more"><a href="/wedding-planner-aurangabad.html">Wedding planning in Chhatrapati Sambhajinagar</a> · <a href="/wedding-concepts/">All wedding concepts</a></p>
       </div>
       <div class="concept-list">
         <a href="/soneri/"><span class="media"><img src="/assets/wedding/card-soneri-480.webp" alt="SONERI wedding concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept</span></span><span class="body"><strong>SONERI · Mehendi and Sangeet</strong></span></a>
@@ -338,11 +344,7 @@ addons: ["Catering", "Photography & Video", "Decor & Florals", "Entertainment / 
       <h3>Request sent!</h3>
       <p>Thanks — we've got your details. A planner will email you within one business day.</p>
     </div>
-    <div class="btns cta-alt">
-      <a class="btn ghost" data-where="final-cta" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20plan%20an%20event.">WhatsApp 98230 25557</a>
-      <a class="btn ghost" data-where="final-cta" href="tel:+919823025557">Call +91 98230 25557</a>
-      <a class="btn ghost" href="/contact.html">Or just say hello</a>
-    </div>
+    <p class="cta-alt">Prefer to talk? <a data-where="final-cta" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20plan%20an%20event.">WhatsApp 98230 25557</a><span aria-hidden="true"> · </span><a data-where="final-cta" href="tel:+919823025557">Call +91 98230 25557</a><span aria-hidden="true"> · </span><a href="/contact.html">Or just say hello</a></p>
   </div>
 </section>
 {% endblock %}
