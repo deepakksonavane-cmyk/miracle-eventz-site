@@ -88,7 +88,15 @@
           "name": "How much does a wedding planner cost in Aurangabad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the number of functions, the guest count, the venue, and how much décor and production you need. Hiring us for a few functions, or only for décor or on-the-day coordination, costs less than full planning. Tell us your budget framework and we will shape the scope around it and say honestly what it can deliver."
+            "text": "It depends on the number of functions, the guest count, the venue, and how much décor and production you need. Hiring us for a few functions, or only for décor or on-the-day coordination, costs less than full planning. Tell us your budget framework and we will shape the scope around it and say honestly what it can deliver. Every wedding is quoted individually, after the first conversation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we see the design before the wedding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the project. After an initial consultation, we assess the celebration and agree whether concept development or 3D visualisation is appropriate for the project and its scope. Where it is, we present the design as a concept presentation and, where useful, a 3D visualisation, so the family can compare directions and make changes before final bookings. See the SONERI concept for an example."
           }
         },
         {
@@ -175,6 +183,59 @@ dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:
 .cta{background:var(--red);color:#fff;text-align:center}.cta h2{color:#fff}.cta p{max-width:34em;margin:0 auto 20px;opacity:.95}
 .cta .btn.primary{background:#fff;color:var(--red)}.cta .btn.ghost{border-color:#fff;color:#fff}
 footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var(--line)}footer strong{color:var(--ink)}
+
+/* Wedding Experience Showcase (branch claude/wedding-experience-showcase) */
+.hero.wx{background:linear-gradient(135deg,#7B2FF7 0%,#D81B6A 70%,#FF6A3D 100%);color:#fff;padding:44px 0 56px}
+.hero.wx .eyebrow,.hero.wx h1{color:#fff}.hero.wx p.lead{color:rgba(255,255,255,.93)}
+.wx-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.wx-hook{font-family:'Archivo','Archivo Fallback',sans-serif;font-weight:700;font-size:20px;line-height:1.35;margin:4px 0 10px;color:#FFE680}
+.wx-trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.wx-trust li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:14px}
+.wx-stack{position:relative;padding-bottom:20%}
+.wx-stack figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(20,8,40,.35);background:#1a1030}
+.wx-stack figure img{display:block;width:100%;height:auto}
+.wx-stack .f2{position:absolute;width:60%;right:-3%;bottom:0;border:4px solid #fff}
+.tag{display:inline-block;font:700 12px/1.2 'Karla','Karla Fallback',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.tag.concept{background:#F3ECFF;color:#4B1A9E;border:1px solid #CDB6FF}
+.tag.real{background:#E3F6EC;color:#0E5C3A;border:1px solid #9AD8B7}
+figure.rel{position:relative}
+figure.rel>.tag,.wx-cards .media>.tag{position:absolute;left:10px;top:10px;z-index:1}
+figcaption.wx{padding:10px 14px;font-size:14px;color:var(--mauve);background:#fff}
+.wx-steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wx-steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.wx-steps li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:6px}
+.wx-steps strong{display:block;font-family:'Archivo','Archivo Fallback',sans-serif}
+.wx-steps span{font-size:15px;color:var(--mauve)}
+.wx-gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-top:22px}
+.wx-gallery figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.wx-gallery figure:first-child{grid-row:span 2}
+.wx-gallery img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#1a1030}
+.wx-gallery figure:first-child picture{flex:1;display:block;background:#1a1030}
+.wx-gallery figure:first-child img{height:100%;aspect-ratio:auto}
+.wx-note{font-size:14px;color:var(--mauve);margin-top:12px;max-width:52em}
+.wx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.wx-cards a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;color:inherit}
+.wx-cards a:hover,.wx-cards a:focus-visible{border-color:var(--red)}
+.wx-cards .media{position:relative;aspect-ratio:16/9;background:#2a0f1e}
+.wx-cards .media img{width:100%;height:100%;object-fit:cover;display:block}
+.wx-cards .body{padding:14px 16px 18px}.wx-cards h3{font-size:19px;margin:6px 0 4px}.wx-cards p{margin:0;color:var(--mauve);font-size:15px}
+.wx-film{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-top:10px}
+.wx-play{position:relative;display:block;border-radius:16px;overflow:hidden;background:#000}
+.wx-play img{display:block;width:100%;height:auto}
+.wx-play .pbtn{position:absolute;inset:0;display:grid;place-items:center}
+.wx-play .pbtn span{width:74px;height:74px;border-radius:50%;background:rgba(227,28,35,.92);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .15s}
+.wx-play .pbtn span::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.wx-play:hover .pbtn span,.wx-play:focus-visible .pbtn span{transform:scale(1.06)}
+.wx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.wx-chips a{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
+.wx-chips a:hover,.wx-chips a:focus-visible{border-color:var(--red);color:var(--red)}
+.wx-legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mauve);margin-top:18px}
+section[style*="--soft"] a:not(.btn):not(.card),section#delivered a:not(.btn):not(.wx-play),section[style*="--soft"] .eyebrow,section#delivered .eyebrow{color:#B8121A}
+.cta p{opacity:1}
+a:focus-visible,.btn:focus-visible{outline:3px solid #FFD23F;outline-offset:3px}
+@media(max-width:860px){.wx-grid,.wx-film{grid-template-columns:1fr}.wx-steps{grid-template-columns:repeat(2,1fr)}.wx-cards{grid-template-columns:1fr}.wx-gallery{grid-template-columns:1fr 1fr}.wx-gallery figure:first-child{grid-column:span 2;grid-row:auto}.wx-gallery figure:first-child img{aspect-ratio:16/9}.wx-stack{padding-bottom:16%;margin-top:8px}}
+@media(max-width:480px){.wx-steps{grid-template-columns:1fr}.hero.wx{padding:28px 0 40px}.wx-hook{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wx-play .pbtn span{transition:none}}
 @media(max-width:760px){.hero{padding:30px 0}body{font-size:16px}nav.top{gap:12px;font-size:14px}}
 </style>
 </head>
@@ -187,12 +248,69 @@ footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var
 </header>
 <div class="wrap crumbs"><a href="/">Home</a> › Wedding planning</div>
 <main>
-<div class="hero"><div class="wrap">
+<div class="hero wx"><div class="wrap wx-grid">
+  <div>
   <div class="eyebrow">Weddings &amp; family celebrations</div>
   <h1>Wedding Planner in Chhatrapati Sambhajinagar (Aurangabad)</h1>
+  <p class="wx-hook">Don't just book an event organiser. Choose a team that can show you what your wedding could become.</p>
   <p class="lead">Miracle Eventz plans and produces weddings, engagements and family functions in Chhatrapati Sambhajinagar (Aurangabad) and across Maharashtra. One accountable team handles rituals, décor, stage, sound and lighting, entertainment and on-ground coordination, so your family deals with one point of contact instead of a dozen vendors.</p>
-  <div class="btns"><a class="btn primary" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20a%20wedding.">Discuss Your Wedding on WhatsApp</a><a class="btn ghost" href="tel:+919823025557">Call +91 98230 25557</a></div>
+  <div class="btns"><a class="btn primary" data-track="whatsapp" data-where="hero" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%27d%20like%20a%20wedding%20consultation.%20Wedding%20date%3A%20__%20%7C%20City/venue%3A%20__%20%7C%20Guests%3A%20__%20%7C%20Functions%3A%20haldi%20/%20mehendi%20/%20sangeet%20/%20wedding%20/%20reception">Book a Wedding Consultation on WhatsApp</a><a class="btn ghost" data-track="call" data-where="hero" href="tel:+919823025557">Call +91 98230 25557</a></div>
+  <ul class="wx-trust" aria-label="Why families choose us"><li>Since 1998</li><li>One team from planning to the last dance</li><li>Concept design and 3D, subject to project scope</li></ul>
+  </div>
+  <div class="wx-stack">
+    <figure class="rel f1"><picture><source type="image/webp" srcset="/assets/wedding/3d-paithani-bloom-640.webp 640w, /assets/wedding/3d-paithani-bloom.webp 1200w" sizes="(max-width:860px) 92vw, 520px"><img src="/assets/wedding/3d-paithani-bloom.jpg" srcset="/assets/wedding/3d-paithani-bloom-640.jpg 640w, /assets/wedding/3d-paithani-bloom.jpg 1200w" sizes="(max-width:860px) 92vw, 520px" alt="3D concept model of a wedding reception lawn: floral arch, stage with LED screen and round dining tables (concept visualisation, not a photograph)" width="1200" height="675" fetchpriority="high" decoding="async"></picture><span class="tag concept">Concept · 3D model</span></figure>
+    <figure class="rel f2"><picture><source type="image/webp" srcset="/assets/wedding/sangeet-harsh-krutika-640.webp 640w, /assets/wedding/sangeet-harsh-krutika.webp 960w" sizes="(max-width:860px) 58vw, 330px"><img src="/assets/wedding/sangeet-harsh-krutika.jpg" srcset="/assets/wedding/sangeet-harsh-krutika-640.jpg 640w, /assets/wedding/sangeet-harsh-krutika.jpg 960w" sizes="(max-width:860px) 58vw, 330px" alt="Sangeet night produced by Miracle Eventz for Harsh and Krutika: confetti, lighting truss and dance floor, seen from above" width="960" height="400" loading="lazy" decoding="async"></picture><span class="tag real">Delivered · 2026</span></figure>
+  </div>
 </div></div>
+<section id="see-it-first"><div class="wrap">
+  <div class="eyebrow">Beyond the event</div>
+  <h2>See your wedding before it happens</h2>
+  <p style="max-width:46em">For celebrations that call for it, we design the event and show it to you before final bookings: the entrance, the stage and LED, the lighting, the seating and how your guests move through the evening. After an initial consultation, we assess the celebration and agree whether concept development or 3D visualisation is appropriate for the project and its scope.</p>
+  <ol class="wx-steps">
+    <li><strong>We imagine it</strong><span>Your functions, rituals, guest count and the mood the family wants.</span></li>
+    <li><strong>We design it</strong><span>Décor, florals, stage, entrances and the run of each function.</span></li>
+    <li><strong>We visualise it</strong><span>Where the agreed scope includes it, a concept presentation or 3D visualisation to review and compare.</span></li>
+    <li><strong>We make it happen</strong><span>The same team produces and runs it on the day.</span></li>
+  </ol>
+  <div class="wx-gallery">
+    <figure class="rel"><picture><source type="image/webp" srcset="/assets/wedding/3d-gold-night-garden-640.webp 640w, /assets/wedding/3d-gold-night-garden.webp 1200w" sizes="(max-width:860px) 92vw, 520px"><img src="/assets/wedding/3d-gold-night-garden.jpg" srcset="/assets/wedding/3d-gold-night-garden-640.jpg 640w, /assets/wedding/3d-gold-night-garden.jpg 1200w" sizes="(max-width:860px) 92vw, 520px" alt="3D concept: Gold Night Garden direction, the reception lawn at night with warm lighting, floral arch and stage" width="1200" height="675" loading="lazy" decoding="async"></picture><span class="tag concept">Concept · 3D</span><figcaption class="wx">Direction C, Gold Night Garden: the whole reception lawn after dark</figcaption></figure>
+    <figure class="rel"><picture><source type="image/webp" srcset="/assets/wedding/3d-lotus-light-640.webp 640w, /assets/wedding/3d-lotus-light.webp 1200w" sizes="(max-width:860px) 46vw, 260px"><img src="/assets/wedding/3d-lotus-light.jpg" srcset="/assets/wedding/3d-lotus-light-640.jpg 640w, /assets/wedding/3d-lotus-light.jpg 1200w" sizes="(max-width:860px) 46vw, 260px" alt="3D concept: Lotus Light direction, a pastel reception with lotus installations" width="1200" height="675" loading="lazy" decoding="async"></picture><span class="tag concept">Concept · 3D</span><figcaption class="wx">Direction B, Lotus Light</figcaption></figure>
+    <figure class="rel"><picture><source type="image/webp" srcset="/assets/wedding/3d-stage-led-640.webp 640w, /assets/wedding/3d-stage-led.webp 1200w" sizes="(max-width:860px) 46vw, 260px"><img src="/assets/wedding/3d-stage-led.jpg" srcset="/assets/wedding/3d-stage-led-640.jpg 640w, /assets/wedding/3d-stage-led.jpg 1200w" sizes="(max-width:860px) 46vw, 260px" alt="3D concept: stage and LED screen with family VIP seating" width="1200" height="675" loading="lazy" decoding="async"></picture><span class="tag concept">Concept · 3D</span><figcaption class="wx">Stage, LED and family seating</figcaption></figure>
+    <figure class="rel"><picture><source type="image/webp" srcset="/assets/wedding/3d-entrance-arch-640.webp 640w, /assets/wedding/3d-entrance-arch.webp 1200w" sizes="(max-width:860px) 46vw, 260px"><img src="/assets/wedding/3d-entrance-arch.jpg" srcset="/assets/wedding/3d-entrance-arch-640.jpg 640w, /assets/wedding/3d-entrance-arch.jpg 1200w" sizes="(max-width:860px) 46vw, 260px" alt="3D concept: the couple's entry path through a floral arch" width="1200" height="675" loading="lazy" decoding="async"></picture><span class="tag concept">Concept · 3D</span><figcaption class="wx">The couple's entry path</figcaption></figure>
+    <figure class="rel"><picture><source type="image/webp" srcset="/assets/wedding/3d-paithani-bloom-640.webp 640w, /assets/wedding/3d-paithani-bloom.webp 1200w" sizes="(max-width:860px) 46vw, 260px"><img src="/assets/wedding/3d-paithani-bloom.jpg" srcset="/assets/wedding/3d-paithani-bloom-640.jpg 640w, /assets/wedding/3d-paithani-bloom.jpg 1200w" sizes="(max-width:860px) 46vw, 260px" alt="3D concept: Paithani Bloom direction in daylight" width="1200" height="675" loading="lazy" decoding="async"></picture><span class="tag concept">Concept · 3D</span><figcaption class="wx">Direction A, Paithani Bloom</figcaption></figure>
+  </div>
+  <p class="wx-note">These are concept visualisations from our SONERI wedding concept, built in 3D for design review. They are not photographs of a completed event. Sizes, layouts and details are finalised after a site visit.</p>
+  <div class="btns"><a class="btn primary" href="/golden-bloom/model.html">Explore the 3D model</a><a class="btn ghost" data-track="whatsapp" data-where="see-it-first" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20saw%20the%20SONERI%203D%20concept%20and%20would%20like%20to%20discuss%20concept%20design%20for%20our%20wedding.%20Wedding%20date%3A%20__%20%7C%20Guests%3A%20__%20%7C%20Functions%3A%20__">Ask about concept design for your wedding</a></div>
+  <div class="wx-cards">
+    <a href="/soneri/"><div class="media"><picture><source type="image/webp" srcset="/assets/wedding/card-soneri-480.webp 480w, /assets/wedding/card-soneri.webp 800w" sizes="(max-width:860px) 92vw, 330px"><img src="/assets/wedding/card-soneri.jpg" srcset="/assets/wedding/card-soneri-480.jpg 480w, /assets/wedding/card-soneri.jpg 800w" sizes="(max-width:860px) 92vw, 330px" alt="SONERI wedding celebration concept: title screen" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag concept">Concept</span></div><div class="body"><h3>SONERI: mehendi and sangeet</h3><p>An afternoon mehendi courtyard and a sangeet night, presented as a walk-through in English and Marathi.</p></div></a>
+    <a href="/golden-bloom/"><div class="media"><picture><source type="image/webp" srcset="/assets/wedding/card-golden-bloom-480.webp 480w, /assets/wedding/card-golden-bloom.webp 800w" sizes="(max-width:860px) 92vw, 330px"><img src="/assets/wedding/card-golden-bloom.jpg" srcset="/assets/wedding/card-golden-bloom-480.jpg 480w, /assets/wedding/card-golden-bloom.jpg 800w" sizes="(max-width:860px) 92vw, 330px" alt="The Golden Bloom reception concept: title screen" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag concept">Concept</span></div><div class="body"><h3>The Golden Bloom: the reception</h3><p>An evening of light, flowers and family, with four design directions and the 3D model.</p></div></a>
+    <a href="/wedding-concepts/"><div class="media"><picture><source type="image/webp" srcset="/assets/wedding/card-wedding-concepts-480.webp 480w, /assets/wedding/card-wedding-concepts.webp 800w" sizes="(max-width:860px) 92vw, 330px"><img src="/assets/wedding/card-wedding-concepts.jpg" srcset="/assets/wedding/card-wedding-concepts-480.jpg 480w, /assets/wedding/card-wedding-concepts.jpg 800w" sizes="(max-width:860px) 92vw, 330px" alt="Wedding concepts page: mehendi, sangeet and reception concepts" width="800" height="450" loading="lazy" decoding="async"></picture><span class="tag concept">Concept</span></div><div class="body"><h3>All wedding concepts</h3><p>Mehendi, sangeet and reception concepts in one place.</p></div></a>
+  </div>
+</div></section>
+
+<section id="delivered" style="background:var(--soft)"><div class="wrap">
+  <div class="eyebrow">Delivered, not imagined</div>
+  <h2>Harsh &amp; Krutika, 2026</h2>
+  <div class="wx-film">
+    <div>
+      <a class="wx-play" href="https://www.youtube.com/watch?v=LDuPFr2US4g" rel="noopener" target="_blank" aria-label="Watch the full wedding film on YouTube (opens in a new tab)"><picture><source type="image/webp" srcset="/assets/wedding/sangeet-harsh-krutika-640.webp 640w, /assets/wedding/sangeet-harsh-krutika.webp 960w" sizes="(max-width:860px) 92vw, 540px"><img src="/assets/wedding/sangeet-harsh-krutika.jpg" srcset="/assets/wedding/sangeet-harsh-krutika-640.jpg 640w, /assets/wedding/sangeet-harsh-krutika.jpg 960w" sizes="(max-width:860px) 92vw, 540px" alt="Sangeet night produced by Miracle Eventz: confetti, lighting truss and dance floor" width="960" height="400" loading="lazy" decoding="async"></picture><span class="pbtn" aria-hidden="true"><span></span></span></a>
+      <ul class="wx-chips" aria-label="The three films from this wedding">
+        <li><a href="https://www.youtube.com/watch?v=itSQGbCbXog" rel="noopener" target="_blank">Teaser · 1:04</a></li>
+        <li><a href="https://www.youtube.com/watch?v=LIzW-YK9VYw" rel="noopener" target="_blank">Trailer · 5:34</a></li>
+        <li><a href="https://www.youtube.com/watch?v=LDuPFr2US4g" rel="noopener" target="_blank">Full film · 22:26</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLGEXeh--Ryf4" rel="noopener" target="_blank">All three on YouTube</a></li>
+      </ul>
+    </div>
+    <div>
+      <span class="tag real">Executed event</span>
+      <p>A family wanted their wedding celebration — from the rituals to the sangeet night — produced and coordinated end to end, with the kind of scale and energy usually reserved for large public events.</p>
+      <p>We ran the rituals, decor, and family coordination through the day, then produced the sangeet night as a fully staged event — lighting rig, sound, colour-powder and confetti effects, and a run of show that kept the energy building toward a big finish.</p>
+      <p>A celebration that moved smoothly from intimate family ritual to a full-scale night event, captured end to end and edited into a highlight film for the family to keep and share. Photos and film are shared with the family's permission.</p>
+      <p><a href="/work/harsh-krutika-wedding-film.html">Read the full case study</a></p>
+    </div>
+  </div>
+  <div class="wx-legend"><span><span class="tag concept">Concept</span> design work prepared before an event, where the scope includes it</span><span><span class="tag real">Executed event</span> weddings we have produced</span></div>
+</div></section>
 <section><div class="wrap">
   <h2>What a wedding planner in Aurangabad actually handles</h2>
   <p>A wedding planner turns the family's plans into one schedule everyone works to: venue, décor, stage, sound, lighting, entertainment, hospitality, logistics and running the day itself. At Miracle Eventz the team that designs your wedding is the team that runs it on the ground.</p>
@@ -206,20 +324,7 @@ footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var
   </ul>
   <p style="margin-top:18px">Already booked some vendors? We regularly work alongside vendors a family has already chosen, and you can hire us for specific pieces only, such as décor, production or on-the-day coordination.</p>
 </div></section>
-<section style="background:var(--soft)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center">
-  <div><img src="/hero-poster-wedding-film.jpg" alt="Sangeet night produced by Miracle Eventz: confetti, lighting truss and dance floor" width="960" height="540" class="lead-img" loading="lazy"></div>
-  <div>
-    <div class="eyebrow">Wedding story</div>
-    <h2>Harsh &amp; Krutika, 2026</h2>
-    <p>A family wanted their wedding celebration — from the rituals to the sangeet night — produced and coordinated end to end, with the kind of scale and energy usually reserved for large public events.</p>
-    <p>We ran the rituals, decor, and family coordination through the day, then produced the sangeet night as a fully staged event — lighting rig, sound, colour-powder and confetti effects, and a run of show that kept the energy building toward a big finish.</p>
-    <p>A celebration that moved smoothly from intimate family ritual to a full-scale night event, captured end to end and edited into a highlight film for the family to keep and share. Photos and film are shared with the family's permission.</p>
-    <p><a href="/work/harsh-krutika-wedding-film.html">Read the full case study</a></p>
-    <p><a href="/soneri/">See a full wedding celebration concept we designed (SONERI)</a></p>
-    <p><a href="/wedding-concepts/">Browse all our wedding concepts: mehendi, sangeet and reception</a></p>
-    <p>Watch our recent haldi, kumkum, sangeet and wedding films: a <a href="https://www.youtube.com/playlist?list=PLGEXeh--Ryf4">playlist of the teaser, trailer and full film</a> on our YouTube channel.</p>
-  </div>
-</div></section>
+
 <section><div class="wrap narrow">
   <h2>Engagements, haldi and kumkum functions</h2>
   <p>The same team plans the functions around the wedding: ring ceremonies, haldi with colours, kumkum mornings and family celebrations. In one engagement, a family had been quoted ₹7.5 lakh elsewhere and had a ₹4 lakh budget; a site visit showed how the property's own trees and lighting could do the visual work, and the brief was delivered in full. <a href="/stories/taj-engagement-budget.html">Read how we did it</a>.</p>
@@ -228,7 +333,7 @@ footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var
 <p style="margin-top:16px"><a href="https://www.google.com/maps/place/?q=place_id:ChIJVVVVWYOi2zsR9KH8HNoiDZQ" rel="noopener">Read all reviews on Google</a></p></div></section>
 <section><div class="wrap narrow">
   <h2>How we plan your wedding, step by step</h2>
-  <ol><li style="margin-bottom:8px">First conversation: your date, guest count, functions, budget framework and what matters most to the family.</li><li style="margin-bottom:8px">Venue and date: we shortlist and coordinate the venue around the rituals and guest numbers.</li><li style="margin-bottom:8px">Theme and décor design: mandap, stage, entrances and the look of each function.</li><li style="margin-bottom:8px">Vendor and production planning: décor, sound, lighting, entertainment, catering coordination, photography and video.</li><li style="margin-bottom:8px">Rituals and rehearsal: a run of show for every function, agreed with the family.</li><li style="margin-bottom:8px">The wedding, run end to end: our team is on site, calling the show in real time.</li><li style="margin-bottom:8px">Send-off and wrap-up: strike, vendor close-out and handover of photos and film.</li></ol>
+  <ol><li style="margin-bottom:8px">First conversation: your date, guest count, functions, budget framework and what matters most to the family.</li><li style="margin-bottom:8px">Venue and date: we shortlist and coordinate the venue around the rituals and guest numbers.</li><li style="margin-bottom:8px">Theme and décor design: mandap, stage, entrances and the look of each function, and, where the scope agreed at consultation includes it, a concept presentation or 3D visualisation.</li><li style="margin-bottom:8px">Vendor and production planning: décor, sound, lighting, entertainment, catering coordination, photography and video.</li><li style="margin-bottom:8px">Rituals and rehearsal: a run of show for every function, agreed with the family.</li><li style="margin-bottom:8px">The wedding, run end to end: our team is on site, calling the show in real time.</li><li style="margin-bottom:8px">Send-off and wrap-up: strike, vendor close-out and handover of photos and film.</li></ol>
   <h2 style="margin-top:36px">Why families choose Miracle Eventz</h2>
   <ul class="tick">
     <li><strong>One accountable planner</strong> for every vendor, timeline and detail</li>
@@ -240,15 +345,15 @@ footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var
 </div></section>
 <section style="background:var(--soft)"><div class="wrap narrow">
   <h2>Wedding planning FAQs</h2>
-  <h3>How much does a wedding planner cost in Aurangabad?</h3><p>It depends on the number of functions, the guest count, the venue, and how much décor and production you need. Hiring us for a few functions, or only for décor or on-the-day coordination, costs less than full planning. Tell us your budget framework and we will shape the scope around it and say honestly what it can deliver.</p><h3>When should we book a wedding planner?</h3><p>As early as possible, especially for multi-day weddings and peak wedding-season dates. If your date is close, contact us anyway and we will tell you honestly what is still possible.</p><h3>Can you work with vendors we have already booked?</h3><p>Yes. We regularly coordinate with vendors a family has already chosen, alongside our own vendor network.</p><h3>Do you handle only décor, or the full wedding?</h3><p>Both. We can take the full wedding from the first conversation to the send-off, or take on specific pieces such as décor, stage and lighting, sangeet production, or on-ground coordination.</p><h3>Do you plan weddings outside Chhatrapati Sambhajinagar?</h3><p>Yes. We work across Marathwada and Maharashtra, and in other cities and states, and plan logistics around wherever the wedding is happening.</p><h3>Do you arrange photography and video?</h3><p>Yes. We coordinate photography and videography as part of the production. The Harsh &amp; Krutika celebration was filmed end to end and edited into a highlight film for the family.</p>
+  <h3>How much does a wedding planner cost in Aurangabad?</h3><p>It depends on the number of functions, the guest count, the venue, and how much décor and production you need. Hiring us for a few functions, or only for décor or on-the-day coordination, costs less than full planning. Tell us your budget framework and we will shape the scope around it and say honestly what it can deliver. Every wedding is quoted individually, after the first conversation.</p><h3>Can we see the design before the wedding?</h3><p>It depends on the project. After an initial consultation, we assess the celebration and agree whether concept development or 3D visualisation is appropriate for the project and its scope. Where it is, we present the design as a concept presentation and, where useful, a 3D visualisation, so the family can compare directions and make changes before final bookings. See the <a href="/soneri/">SONERI concept</a> for an example.</p><h3>When should we book a wedding planner?</h3><p>As early as possible, especially for multi-day weddings and peak wedding-season dates. If your date is close, contact us anyway and we will tell you honestly what is still possible.</p><h3>Can you work with vendors we have already booked?</h3><p>Yes. We regularly coordinate with vendors a family has already chosen, alongside our own vendor network.</p><h3>Do you handle only décor, or the full wedding?</h3><p>Both. We can take the full wedding from the first conversation to the send-off, or take on specific pieces such as décor, stage and lighting, sangeet production, or on-ground coordination.</p><h3>Do you plan weddings outside Chhatrapati Sambhajinagar?</h3><p>Yes. We work across Marathwada and Maharashtra, and in other cities and states, and plan logistics around wherever the wedding is happening.</p><h3>Do you arrange photography and video?</h3><p>Yes. We coordinate photography and videography as part of the production. The Harsh &amp; Krutika celebration was filmed end to end and edited into a highlight film for the family.</p>
 </div></section>
 <section class="cta">
   <div class="wrap">
     <h2>Planning a wedding in Chhatrapati Sambhajinagar?</h2>
-    <p>Tell us your date, guest count and functions. We will come back with a plan, with no obligation.</p>
+    <p>Tell us your date, venue or city, guest count and functions. We will come back with a plan and next steps, with no obligation.</p>
     <div class="btns" style="justify-content:center">
-      <a class="btn primary" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20discuss%20an%20event.">Discuss Your Event on WhatsApp</a>
-      <a class="btn ghost" href="tel:+919823025557">Call +91 98230 25557</a>
+      <a class="btn primary" data-track="whatsapp" data-where="final-cta" href="https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%27d%20like%20a%20wedding%20consultation.%20Wedding%20date%3A%20__%20%7C%20City/venue%3A%20__%20%7C%20Guests%3A%20__%20%7C%20Functions%3A%20haldi%20/%20mehendi%20/%20sangeet%20/%20wedding%20/%20reception">Book a Wedding Consultation on WhatsApp</a>
+      <a class="btn ghost" data-track="call" data-where="final-cta" href="tel:+919823025557">Call +91 98230 25557</a>
     </div>
   </div>
 </section>
@@ -262,5 +367,6 @@ footer{padding:28px 0;font-size:15px;color:var(--mauve);border-top:1px solid var
   </div>
 </footer>
 <link rel="stylesheet" href="/assets/candy-theme.css">
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(!a||typeof gtag!=='function')return;var t=a.getAttribute('data-track')||(a.href.indexOf('tel:')===0?'call':'whatsapp');gtag('event',t==='call'?'call_click':'whatsapp_click',{link_location:a.getAttribute('data-where')||'other',page_path:location.pathname});});</script>
 </body>
 </html>
