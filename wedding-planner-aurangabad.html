@@ -144,6 +144,7 @@
   ]
 }
 </script>
+<link rel="preload" href="/fonts/fredoka-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{--red:#E31C23;--red-deep:#B8121A;--cream:#FFF8F0;--ink:#1A1512;--mauve:#8C6B68;--blush:#F5DDD9;--line:rgba(26,21,18,.12);--soft:rgba(245,221,217,.45)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -230,16 +231,66 @@ figcaption.wx{padding:10px 14px;font-size:14px;color:var(--mauve);background:#ff
 .wx-chips a{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--ink)}
 .wx-chips a:hover,.wx-chips a:focus-visible{border-color:var(--red);color:var(--red)}
 .wx-legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mauve);margin-top:18px}
-section[style*="--soft"] a:not(.btn):not(.card),section#delivered a:not(.btn):not(.wx-play),section[style*="--soft"] .eyebrow,section#delivered .eyebrow{color:#B8121A}
 .cta p{opacity:1}
-/* Text-size red uses the site's --red-deep token for 4.5:1 contrast; filled buttons keep --red */
-a{color:var(--red-deep)}.eyebrow{color:var(--red-deep)}.btn.ghost{border-color:var(--red-deep);color:var(--red-deep)}
-.cta a{color:#fff}.cta .btn.ghost{border-color:#fff;color:#fff}.cta .btn.primary{color:var(--red-deep)}
-.wx-legend,.rev .who{color:#6A504D}
 a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.cta a:focus-visible{outline-color:#fff}
 @media(max-width:860px){.wx-grid,.wx-film{grid-template-columns:1fr}.wx-steps{grid-template-columns:repeat(2,1fr)}.wx-cards{grid-template-columns:1fr}.wx-gallery{grid-template-columns:1fr 1fr}.wx-gallery figure:first-child{grid-column:span 2;grid-row:auto}.wx-gallery figure:first-child img{aspect-ratio:16/9}.wx-stack{padding-bottom:16%;margin-top:8px}}
 @media(max-width:480px){.wx-steps{grid-template-columns:1fr}.hero.wx{padding:28px 0 40px}.wx-hook{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wx-play .pbtn span{transition:none}}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/fredoka-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/fredoka-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/fredoka-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Review direction (branch claude/wedding-candy-direction): the site's Candy design language, scoped to this page */
+:root{--plum:#1E1433;--violet:#7B2FF7;--violet-ink:#4B1A9E;--lav:#F3ECFF;--off:#FFF9F3;--pink:#FF3D8B;--pink-d:#D81B6A;--muted:#5E4F7A;--lime:#A6E22E;--ink:#1E1433;--mauve:#5E4F7A;--line:rgba(30,20,51,.10);--soft:transparent}
+body{background:var(--off);color:var(--plum)}
+header.site{background:var(--off);border-bottom:0}nav.top a:hover{color:var(--violet-ink)}
+h1,h2,h3,.wx-hook{font-family:'Fredoka','Archivo Fallback',system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;color:var(--plum)}
+a{color:var(--violet-ink)}.crumbs,.crumbs a{color:var(--muted)}
+.eyebrow{color:var(--violet-ink);letter-spacing:.16em}
+section{padding:22px 0}
+/* Pale lavender panels */
+.hero.wx{background:transparent;border:0;padding:18px 0 22px}
+.hero.wx>.wrap,#see-it-first>.wrap,section[style*="--soft"]>.wrap{background:var(--lav);border-radius:32px;padding:48px 44px}
+.hero.wx .eyebrow{color:var(--violet-ink)}.hero.wx p.lead{color:var(--muted)}
+.wx-hook{color:var(--plum);border-left:5px solid var(--violet);padding-left:16px;font-size:21px}
+.wx-trust li{background:#fff;border:0;box-shadow:0 4px 12px rgba(30,20,51,.08);color:var(--plum);font:600 14px/1.3 'Fredoka',sans-serif;padding:7px 14px}
+.wx-stack figure{border-radius:24px;box-shadow:0 18px 36px rgba(30,20,51,.18);background:var(--plum)}
+.wx-stack .f2{border:6px solid #fff}
+/* White rounded cards */
+.card,.rev,.wx-steps li,.wx-gallery figure,.wx-cards a{background:#fff;border:0;border-radius:24px;box-shadow:0 10px 24px rgba(30,20,51,.10)}
+.wx-gallery figure{border-radius:20px}
+a.card,.wx-cards a{transition:transform .2s ease,box-shadow .2s ease}
+a.card:hover,.wx-cards a:hover,.wx-cards a:focus-visible{transform:translateY(-4px);box-shadow:0 16px 30px rgba(30,20,51,.14)}
+.wx-steps li{padding:18px 18px 16px}
+.wx-steps li::before{content:"0" counter(s);display:block;width:auto;height:auto;background:none;border-radius:0;color:var(--violet);font:700 22px/1 'Fredoka',sans-serif;margin-bottom:8px}
+.wx-steps strong{font-family:'Fredoka',sans-serif;font-weight:600;font-size:18px}
+.wx-steps span,.wx-cards p,.card p,.wx-note,.wx-legend,.rev .who,figcaption.wx{color:var(--muted)}
+figcaption.wx{background:#fff}
+.wx-cards h3{font-weight:600}
+/* Violet and lime labels: concept vs executed */
+.tag{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.05em}
+.tag.concept{background:var(--lav);color:var(--violet-ink);border:1px solid #CDB6FF}
+.tag.real{background:var(--lime);color:var(--plum);border:1px solid #86C11A}
+/* Bright pink pill buttons with depth */
+.btn{font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;border-radius:999px;padding:14px 26px;transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn.primary,.cta .btn.primary{color:#fff;background:linear-gradient(180deg,#F23F8E 0%,#D81B6A 55%,#B8124F 100%);border:0;box-shadow:0 6px 0 #9E0F45,0 12px 22px rgba(216,27,106,.30),inset 0 1px 0 rgba(255,255,255,.40)}
+.btn.ghost{color:var(--violet-ink);background:#fff;border:2px solid var(--violet)}
+.btn.ghost:hover{background:var(--lav)}
+.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.04)}.btn.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #9E0F45}
+/* Film block */
+.wx-play{border-radius:24px;box-shadow:0 18px 36px rgba(30,20,51,.18)}
+.wx-play .pbtn span{background:linear-gradient(180deg,#F23F8E,#D81B6A);box-shadow:0 5px 0 #9E0F45,0 12px 24px rgba(0,0,0,.35)}
+.wx-chips a{background:#fff;border:2px solid #CDB6FF;color:var(--violet-ink);font:600 14px/1.2 'Fredoka',sans-serif;padding:9px 15px}
+.wx-chips a:hover,.wx-chips a:focus-visible{border-color:var(--violet);color:var(--violet-ink)}
+ul.tick li::before{border-color:var(--violet)}
+blockquote{border-left-color:var(--violet);border-radius:0 20px 20px 0}
+/* Final CTA: violet-to-pink panel, as on the homepage */
+.cta{background:transparent;color:#fff;padding:30px 0 10px}
+.cta>.wrap{background:linear-gradient(140deg,#7B2FF7 0%,#A3209F 55%,#D81B6A 100%);border-radius:32px;padding:52px 32px}
+.cta h2,.cta p{color:#fff}.cta a{color:#fff}
+.cta .btn.ghost{background:#fff;color:var(--violet-ink);border:0}
+footer{border-top:0;color:var(--muted)}footer strong{color:var(--plum)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--violet);outline-offset:3px}.cta a:focus-visible{outline-color:#fff}
+@media(max-width:760px){.hero.wx>.wrap,#see-it-first>.wrap,section[style*="--soft"]>.wrap,.cta>.wrap{margin:0 10px;padding:30px 18px;border-radius:24px}.btn{font-size:16px}}
 @media(max-width:760px){.hero{padding:30px 0}body{font-size:16px}nav.top{gap:12px;font-size:14px}}
 </style>
 </head>
