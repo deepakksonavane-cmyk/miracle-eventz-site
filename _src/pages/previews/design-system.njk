@@ -11,7 +11,7 @@ colours:
   - {n: Lavender, h: "#F3ECFF", r: "Panels"}
   - {n: Cream, h: "#FFF9F3", r: "Page background"}
   - {n: Muted plum, h: "#5E4F7A", r: "Secondary text"}
-  - {n: Wordmark red, h: "#E31C23", r: "Pacifico wordmark only (decision D02)"}
+  - {n: Cherry (wordmark), h: "#E31C23", r: "The Miracle Eventz wordmark only (decision D02)"}
 ---
 {% extends "base.njk" %}
 {% block head %}
@@ -34,6 +34,27 @@ colours:
       {%- for c in colours %}
       <div class="swatch"><b style="background:{{ c.h }}"></b><span><strong>{{ c.n }}</strong><br>{{ c.h }}<br>{{ c.r }}</span></div>
       {%- endfor %}
+    </div>
+  </div>
+</section>
+<section id="wordmark">
+  <div class="wrap">
+    <div class="eyebrow">The wordmark in the candy palette</div>
+    <h2>Cherry red, the one red in the jar</h2>
+    <p class="measure">The wordmark keeps its red, named Cherry here. It is the only red on the site, so it always reads as the brand. Every other colour stays as it is: grape, berry, lemon and lime carry the energy, and the wordmark sits on the calm surfaces between them.</p>
+    <div class="wm-grid">
+      <div class="wm" style="background:#FFF9F3"><span class="wm-mark">Miracle Eventz</span><small>Cream header · 4.51 : 1</small></div>
+      <div class="wm" style="background:#fff;box-shadow:var(--sh-1)"><span class="wm-mark">Miracle Eventz</span><small>White card · 4.71 : 1</small></div>
+      <div class="wm" style="background:#F3ECFF"><span class="wm-mark">Miracle Eventz</span><small>Lavender panel · 4.10 : 1</small></div>
+      <div class="wm" style="background:#1E1433"><span class="wm-mark">Miracle Eventz</span><small style="color:#CFC3EA">Plum footer · 3.70 : 1</small></div>
+      <div class="wm" style="background:#FFD23F"><span class="wm-mark">Miracle Eventz</span><small>Lemon · 3.26 : 1</small></div>
+      <div class="wm wm-no" style="background:var(--band)"><span class="wm-mark">Miracle Eventz</span><small style="color:#fff">Never on the band · 1.23 : 1</small></div>
+    </div>
+    <p class="measure" style="margin-top:18px;font-size:15px;color:var(--muted)">Large-text contrast needs 3 : 1. The wordmark passes on every light and plum surface and fails on grape, berry and the band, so it never sits there.</p>
+    <div class="wm-compose">
+      <div class="wm-head"><span class="wm-mark">Miracle Eventz</span><span class="wm-pills"><i>Services</i><i>Our work</i><i class="on">Weddings</i></span><span class="btn primary btn-sm">Plan your event</span></div>
+      <div class="wm-band"><span class="wm-h">We plan it.</span><span class="wm-s">You feel the magic.</span></div>
+      <div class="wm-foot"><span class="wm-mark">Miracle Eventz</span><span>Plum footer, cherry wordmark</span></div>
     </div>
   </div>
 </section>

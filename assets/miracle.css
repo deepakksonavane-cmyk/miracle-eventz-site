@@ -234,3 +234,23 @@ section.cta :focus-visible{outline-color:#fff}
   .stars{display:none}
   .reel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
 }
+
+/* ---------- Hero credibility line ---------- */
+.hero p.lead.credibility{border-left:4px solid var(--lemon);padding-left:16px;max-width:36em}
+
+/* ---------- Wordmark specimens (design system page) ---------- */
+.wm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.wm{border-radius:20px;padding:26px 22px 18px;display:flex;flex-direction:column;gap:10px;min-height:130px;justify-content:space-between;position:relative}
+.wm small{font:600 13px/1.2 var(--body);color:var(--plum)}
+.wm-mark{font-family:var(--script);color:var(--wordmark);font-size:30px;line-height:1.2}
+.wm-no::after{content:"";position:absolute;right:18px;top:18px;width:26px;height:26px;border-radius:50%;border:3px solid #fff;background:linear-gradient(45deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%)}
+.wm-compose{margin-top:28px;border-radius:28px;overflow:hidden;box-shadow:var(--sh-2)}
+.wm-head{display:flex;align-items:center;gap:16px;background:var(--cream);padding:14px 22px;flex-wrap:wrap}
+.wm-pills{margin-left:auto;display:flex;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:0 6px 16px rgba(30,20,51,.08)}
+.wm-pills i{font:600 14px/1 var(--display);font-style:normal;padding:9px 13px;border-radius:999px}
+.wm-pills i.on{background:linear-gradient(180deg,var(--lemon-hi),var(--lemon));box-shadow:0 3px 0 var(--lemon-shadow)}
+.wm-band{background:var(--band);padding:36px 22px}
+.wm-h{display:block;font:700 44px/1 var(--display);color:#fff}
+.wm-s{display:block;font-family:var(--script);color:var(--lemon);font-size:40px;line-height:1.3}
+.wm-foot{display:flex;align-items:center;gap:18px;background:var(--plum);padding:22px;color:#CFC3EA;font-size:14px}
+@media(max-width:760px){.wm-grid{grid-template-columns:1fr 1fr}.wm-pills{display:none}.wm-h{font-size:34px}.wm-s{font-size:30px}}
