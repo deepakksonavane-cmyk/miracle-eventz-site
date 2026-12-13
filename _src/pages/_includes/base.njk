@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% block head %}{% endblock %}
+<link rel="preload" href="/fonts/fredoka-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/miracle.css">
+{% block pagestyle %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "header.njk" %}
+{% block crumbs %}{% endblock %}
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+{% include "footer.njk" %}
+{% include "mbar.njk" %}
+<script src="/assets/miracle.js" defer></script>
+</body>
+</html>

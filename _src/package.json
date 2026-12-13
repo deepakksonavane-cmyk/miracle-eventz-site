@@ -1,0 +1,12 @@
+{
+  "name": "miracle-eventz-site-src",
+  "private": true,
+  "type": "module",
+  "description": "Source templates for miracleevents.net. Builds plain HTML into the repository root. Jekyll on GitHub Pages does not publish folders that start with an underscore.",
+  "scripts": {
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

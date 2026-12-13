@@ -1,0 +1,72 @@
+---
+permalink: _src/_previews/home-shell.html
+currentUrl: /
+reel:
+  - {img: /hero-poster-sports-festival.jpg, alt: "State-Level Sports Festival, organised by Miracle Eventz", title: "State-Level Sports Festival", year: "2026", tag: real}
+  - {img: /assets/wedding/sangeet-harsh-krutika-640.jpg, alt: "Sangeet night at Harsh and Krutika's wedding, produced by Miracle Eventz", title: "Harsh & Krutika: wedding production", year: "2026", tag: real}
+  - {img: /hero-poster-welcome-procession.jpg, alt: "Grand Welcome Procession, organised by Miracle Eventz", title: "Grand Welcome Procession", year: "2026", tag: real}
+  - {img: /case-retailer-dealer-meet-1.jpg, alt: "Ambuja Cement retailer and dealer meet organised by Miracle Eventz, Aurangabad, 2010", title: "Ambuja Cement dealer meet", year: "2010", tag: archive}
+  - {img: /case-lg-branding-shoppe-launch-1.jpg, alt: "LG exhibition stall with full branding by Miracle Eventz, Aurangabad", title: "LG branding & shoppe launch", year: "circa 2011", tag: archive}
+  - {img: /case-prozone-phase-2-launch-1.jpg, alt: "Prozone Phase II launch on stage, organised by Miracle Eventz", title: "Prozone Phase II launch", year: "circa 2012", tag: archive}
+  - {img: /case-indian-idol-roadshow-2.jpg, alt: "Indian Idol 5 Roadshow, organised by Miracle Eventz", title: "Indian Idol 5 roadshow", year: "2012", tag: archive}
+services:
+  - {label: Weddings, url: /wedding-planner-aurangabad.html, c: c-berry, text: "Décor, stage, sangeet, rituals and on-ground coordination by one team."}
+  - {label: Corporate events, url: /corporate-event-management-aurangabad.html, c: c-grape, text: "Conferences, annual meets, product launches and photo and video coverage."}
+  - {label: Dealer & retailer meets, url: /dealer-meets.html, c: c-lemon, text: "Family-day formats, full production and on-ground execution."}
+  - {label: Brand activation, url: /brand-activation-agency-aurangabad.html, c: c-orange, text: "Roadshows, mall activations, product launches and promotional campaigns."}
+  - {label: Government & public events, url: /government-sports-cultural-events.html, c: c-lime, text: "State-level sports and cultural events: stadium zones, branding, décor, AV and on-ground operations."}
+  - {label: Presentations & proposals, url: /presentation-making-for-events.html, c: c-sky, text: "Presentations, concept decks and proposals, designed by the team that produces the events."}
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Homepage shell, Phase 1 preview · Miracle Eventz</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block main %}
+<div class="hero on-band home-hero" data-stars="26">
+  <div class="wrap">
+    <h1>Event Management in Chhatrapati Sambhajinagar (Aurangabad) since 1998</h1>
+    <p class="hero-title">We plan it.<span class="script">You feel the magic.</span></p>
+    <p class="lead">Founded in 1998, Miracle Eventz brings experience in conceptualising, planning and managing weddings, corporate events, brand activations and public events.</p>
+    <div class="btns">
+      <a class="btn primary" href="/contact.html">Plan Your Event</a>
+      <a class="btn ghost" href="/work/">See Our Work</a>
+    </div>
+    <div class="hero-facts">
+      <div>1998<span>Founded</span></div>
+      <div>28<span>Years of experience</span></div>
+    </div>
+  </div>
+  <div class="reel" role="region" aria-label="Events we have produced">
+    <div class="reel-track">
+      {%- for pass in [1, 2] %}
+      {%- for r in reel %}
+      <figure{% if pass == 2 %} aria-hidden="true"{% endif %}>
+        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed event{% else %}From the archive{% endif %} · {{ r.year }}</span>
+        <img src="{{ r.img }}" alt="{% if pass == 1 %}{{ r.alt }}{% endif %}" width="600" height="450" loading="{% if loop.index < 4 and pass == 1 %}eager{% else %}lazy{% endif %}" decoding="async">
+        <figcaption>{{ r.title }}</figcaption>
+      </figure>
+      {%- endfor %}
+      {%- endfor %}
+    </div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2>Weddings, corporate events, brand activations and public events</h2>
+    <div class="services-grid">
+      {%- for s in services %}
+      <a class="svc {{ s.c }}" href="{{ s.url }}"><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">See {{ s.label | lower }}</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta on-band">
+  <div class="wrap">
+    <h2>Phase 1 preview ends here</h2>
+    <p>Recent work, the journey path, concepts, reviews, founder, FAQs and the enquiry form follow in Phase 2.</p>
+    <div class="btns"><a class="btn primary" href="/contact.html">Plan Your Event</a><a class="btn ghost" data-where="final-cta" href="tel:+919823025557">Call +91 98230 25557</a></div>
+  </div>
+</section>
+{% endblock %}
