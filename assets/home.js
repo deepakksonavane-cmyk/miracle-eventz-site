@@ -91,7 +91,11 @@
     var ask = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     w.addEventListener('scroll', ask, { passive: true });
     w.addEventListener('resize', ask);
-    ask();  // first measure on the next frame, not during start-up
+    // No eager first measure: every tracked element starts below the fold, the CSS
+    // custom-property fallbacks (--p:0, --fill:1) already match their resting state,
+    // and the scroll/resize listeners correct the real value before the reader
+    // reaches any of them. Skipping it keeps getBoundingClientRect() off the
+    // first-paint critical path (mobile LCP).
   }
 
   /* 4. Seven-step quote form */
