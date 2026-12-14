@@ -25,24 +25,38 @@
     });
   });
 
-  /* Falling stars: built here so pages carry no markup for them; paused off-screen */
-  [].forEach.call(doc.querySelectorAll('[data-stars]'), function (host) {
-    if (rm) return;
-    var n = parseInt(host.getAttribute('data-stars'), 10) || 12; if (window.innerWidth < 760) n = Math.round(n / 2); var box = doc.createElement('div');
-    box.className = 'stars'; box.setAttribute('aria-hidden', 'true');
-    var glyphs = ['✦', '✧', '★', '·'];
-    for (var i = 0; i < n; i++) {
-      var s = doc.createElement('i');
-      s.textContent = glyphs[i % glyphs.length];
-      s.style.left = (Math.random() * 100).toFixed(1) + '%';
-      s.style.fontSize = (8 + Math.random() * 14).toFixed(0) + 'px';
-      s.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
-      s.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
-      box.appendChild(s);
-    }
-    host.insertBefore(box, host.firstChild);
-    if (IO) new IntersectionObserver(function (e) { box.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(host);
-  });
+  /* Falling stars: built here so pages carry no markup for them; paused off-screen.
+     Built one frame after the first paint, not during initial script evaluation: this
+     band sits right over the hero text, so creating its nodes and writing their inline
+     styles synchronously here was adding to the style/layout work the browser must do
+     before it can paint that text (the page's LCP element). A single rAF delay is well
+     under one frame and not noticeable, since the band plays a looping fall animation
+     regardless of exactly when it starts. */
+  var starHosts = doc.querySelectorAll('[data-stars]');
+  if (starHosts.length) {
+    var buildStars = function () {
+      [].forEach.call(starHosts, function (host) {
+        if (rm) return;
+        var n = parseInt(host.getAttribute('data-stars'), 10) || 12; if (window.innerWidth < 760) n = Math.round(n / 2); var box = doc.createElement('div');
+        box.className = 'stars'; box.setAttribute('aria-hidden', 'true');
+        var glyphs = ['✦', '✧', '★', '·'];
+        for (var i = 0; i < n; i++) {
+          var s = doc.createElement('i');
+          s.textContent = glyphs[i % glyphs.length];
+          s.style.left = (Math.random() * 100).toFixed(1) + '%';
+          s.style.fontSize = (8 + Math.random() * 14).toFixed(0) + 'px';
+          s.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
+          s.style.animationDelay = (-Math.random() * 18).toFixed(1) + 's';
+          box.appendChild(s);
+        }
+        host.insertBefore(box, host.firstChild);
+        if (IO) new IntersectionObserver(function (e) { box.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(host);
+      });
+    };
+    if (rm) { /* reduced motion: skip entirely, nothing to build */ }
+    else if ('requestIdleCallback' in window) requestIdleCallback(buildStars, { timeout: 200 });
+    else requestAnimationFrame(function () { requestAnimationFrame(buildStars); });
+  }
 
   /* Photo reel: pauses off-screen */
   [].forEach.call(doc.querySelectorAll('.reel'), function (r) {
