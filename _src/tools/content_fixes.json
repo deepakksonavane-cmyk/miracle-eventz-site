@@ -1,5 +1,5 @@
 {
-  "_decision": "D05, approved by owner 13 Dec 2026 21:23 IST: remove the ₹7.5 lakh / ₹4 lakh comparison from all 15 locations; keep the Taj engagement story, rewritten around creative planning, the venue's trees and lighting, and delivery of the brief; no family identification or personal details. URL kept (/stories/taj-engagement-budget.html) to preserve search equity. | D06, approved 13 Dec 2026: use \"State government department, Maharashtra\" in place of the named department on the two 2026 government case studies (state-level-sports-festival, grand-welcome-procession); applied during Phase 4 migration 14 Dec 2026 since the name is confirmed present in page content (JSON-LD 'about' field and visible meta line, 2 occurrences each per page). D16 (15 Dec 2026): Stories hub H1 corrected to owner-approved wording \"Real Event Stories — Founded in 1998\", replacing \"Real Event Stories from 28 Years on the Ground\" which contradicted the already-decided D16 resolution.",
+  "_decision": "D05, approved by owner 13 Dec 2026 21:23 IST: remove the ₹7.5 lakh / ₹4 lakh comparison from all 15 locations; keep the Taj engagement story, rewritten around creative planning, the venue's trees and lighting, and delivery of the brief; no family identification or personal details. URL kept (/stories/taj-engagement-budget.html) to preserve search equity. | D06, approved 13 Dec 2026: use \"State government department, Maharashtra\" in place of the named department on the two 2026 government case studies (state-level-sports-festival, grand-welcome-procession); applied during Phase 4 migration 14 Dec 2026 since the name is confirmed present in page content (JSON-LD 'about' field and visible meta line, 2 occurrences each per page). D16 (15 Dec 2026): Stories hub H1 corrected to owner-approved wording \"Real Event Stories — Founded in 1998\", replacing \"Real Event Stories from 28 Years on the Ground\" which contradicted the already-decided D16 resolution. D-WorkHub (15 Dec 2026): work/index.html archive captions and brands heading corrected to match the owner-confirmed 17-group Work hub reconciliation and the exact wording already committed in 500152b (Wizcraft agency wording, Vespa dealer-routed wording, Aashiqui 2 on-site-guidance-only wording, Bharti Singh favour wording, RK Associates two-photo distinct captions, heading retitled \"Brands and organisations associated with our event work\"); applied via content_fixes.json during Cycle 8 Eleventy migration so the approved wording survives the origin/main-sourced import.",
   "stories/taj-engagement-budget.html": [
     [
       "<title>₹4 Lakh. A ₹7.5 Lakh Brief. | Miracle Eventz</title>",
@@ -149,6 +149,30 @@
     ]
   ],
   "work/index.html": [
+    [
+      "<figure><img src=\"/archive-wizcraft-internation-1.jpg\" alt=\"Bajaj RE Rickshaw launch, Nigeria Dealers e-Club Convention — client: Wizcraft International\" width=\"1100\" height=\"825\" loading=\"lazy\"><figcaption>Bajaj RE Rickshaw launch, Nigeria Dealers e-Club Convention — client: Wizcraft International</figcaption></figure>",
+      "<figure><img src=\"/archive-wizcraft-internation-1.jpg\" alt=\"Bajaj RE Rickshaw launch, Nigeria Dealers e-Club Convention — product and equipment work for agency Wizcraft International\" width=\"1100\" height=\"825\" loading=\"lazy\"><figcaption>Bajaj RE Rickshaw launch, Nigeria Dealers e-Club Convention — product and equipment work for agency Wizcraft International</figcaption></figure>"
+    ],
+    [
+      "<figure><img src=\"/archive-rk-associates-2.jpg\" alt=\"RK Associates — Annual Meet, Aurangabad\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>RK Associates — Annual Meet, Aurangabad</figcaption></figure><figure><img src=\"/archive-rk-associates-3.jpg\" alt=\"RK Associates — Annual Meet, Aurangabad\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>RK Associates — Annual Meet, Aurangabad</figcaption></figure>",
+      "<figure><img src=\"/archive-rk-associates-2.jpg\" alt=\"RK Associates — Annual Meet, Aurangabad\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>RK Associates — Annual Meet, Aurangabad</figcaption></figure><figure><img src=\"/archive-rk-associates-3.jpg\" alt=\"RK Associates — Annual Meet, Aurangabad (second photograph)\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>RK Associates — Annual Meet, Aurangabad (second photograph)</figcaption></figure>"
+    ],
+    [
+      "<figure><img src=\"/archive-vespa-4.jpg\" alt=\"Vespa — mall display activation\" width=\"1100\" height=\"825\" loading=\"lazy\"><figcaption>Vespa — mall display activation</figcaption></figure>",
+      "<figure><img src=\"/archive-vespa-4.jpg\" alt=\"Vespa — mall display activation, through a Vespa dealer\" width=\"1100\" height=\"825\" loading=\"lazy\"><figcaption>Vespa — mall display activation, through a Vespa dealer</figcaption></figure>"
+    ],
+    [
+      "<figure><img src=\"/archive-prozone-mall-5.jpg\" alt=\"Aashiqui 2 cast promotion — Prozone Mall, 21 April 2013\" width=\"796\" height=\"1100\" loading=\"lazy\"><figcaption>Aashiqui 2 cast promotion — Prozone Mall, 21 April 2013</figcaption></figure>",
+      "<figure><img src=\"/archive-prozone-mall-5.jpg\" alt=\"Aashiqui 2 cast promotion at Prozone Mall, 21 April 2013 — Deepak Sonavane provided on-site guidance to the mall authorities\" width=\"796\" height=\"1100\" loading=\"lazy\"><figcaption>Aashiqui 2 cast promotion at Prozone Mall, 21 April 2013 — Deepak Sonavane provided on-site guidance to the mall authorities</figcaption></figure>"
+    ],
+    [
+      "<figure><img src=\"/archive-ticketed-live-event-6.jpg\" alt=\"Bharti Singh — ticketed live comedy evening, with founder Deepak Sonavane\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>Bharti Singh — ticketed live comedy evening, with founder Deepak Sonavane</figcaption></figure>",
+      "<figure><img src=\"/archive-ticketed-live-event-6.jpg\" alt=\"Bharti Singh — a comedy evening organised as a favour for a friend, anchored by founder Deepak Sonavane\" width=\"1100\" height=\"733\" loading=\"lazy\"><figcaption>Bharti Singh — a comedy evening organised as a favour for a friend, anchored by founder Deepak Sonavane</figcaption></figure>"
+    ],
+    [
+      "<h2>Brands we have worked with</h2>",
+      "<h2>Brands and organisations associated with our event work</h2>"
+    ],
     [
       "+91 98230 25557 / 93252 05557",
       "+91 98230 25557"
