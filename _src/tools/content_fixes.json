@@ -1,5 +1,5 @@
 {
-  "_decision": "D05, approved by owner 13 Dec 2026 21:23 IST: remove the ₹7.5 lakh / ₹4 lakh comparison from all 15 locations; keep the Taj engagement story, rewritten around creative planning, the venue's trees and lighting, and delivery of the brief; no family identification or personal details. URL kept (/stories/taj-engagement-budget.html) to preserve search equity. | D06, approved 13 Dec 2026: use \"State government department, Maharashtra\" in place of the named department on the two 2026 government case studies (state-level-sports-festival, grand-welcome-procession); applied during Phase 4 migration 14 Dec 2026 since the name is confirmed present in page content (JSON-LD 'about' field and visible meta line, 2 occurrences each per page).",
+  "_decision": "D05, approved by owner 13 Dec 2026 21:23 IST: remove the ₹7.5 lakh / ₹4 lakh comparison from all 15 locations; keep the Taj engagement story, rewritten around creative planning, the venue's trees and lighting, and delivery of the brief; no family identification or personal details. URL kept (/stories/taj-engagement-budget.html) to preserve search equity. | D06, approved 13 Dec 2026: use \"State government department, Maharashtra\" in place of the named department on the two 2026 government case studies (state-level-sports-festival, grand-welcome-procession); applied during Phase 4 migration 14 Dec 2026 since the name is confirmed present in page content (JSON-LD 'about' field and visible meta line, 2 occurrences each per page). D16 (15 Dec 2026): Stories hub H1 corrected to owner-approved wording \"Real Event Stories — Founded in 1998\", replacing \"Real Event Stories from 28 Years on the Ground\" which contradicted the already-decided D16 resolution.",
   "stories/taj-engagement-budget.html": [
     [
       "<title>₹4 Lakh. A ₹7.5 Lakh Brief. | Miracle Eventz</title>",
@@ -54,6 +54,10 @@
     [
       "+91 98230 25557 / 93252 05557",
       "+91 98230 25557"
+    ],
+    [
+      "Real Event Stories from 28 Years on the Ground",
+      "Real Event Stories — Founded in 1998"
     ]
   ],
   "stories/reliance-mobile-1000-phones.html": [
