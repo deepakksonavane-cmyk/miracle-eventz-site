@@ -311,8 +311,8 @@ venues: ["I already have a venue", "Help me find one"]
         <legend>What is decided so far?</legend>
         <p class="q-sub">Everything here is optional.</p>
         <label class="field" for="q-date">Date<input id="q-date" name="date" placeholder="A date, a month, or “flexible”"></label>
-        <label class="field" for="q-guests">Expected audience<select id="q-guests" name="guests"><option value="">Not sure yet</option>{% for a in audiences %}<option>{{ a }}</option>{% endfor %}</select></label>
-        <label class="field" for="q-venue">Venue<select id="q-venue" name="venue"><option value="">Still deciding</option>{% for v in venues %}<option>{{ v }}</option>{% endfor %}</select></label>
+        <label class="field" for="q-guests">Expected audience<select id="q-guests" name="guests"><option>Not sure yet</option>{% for a in audiences %}<option>{{ a }}</option>{% endfor %}</select></label>
+        <label class="field" for="q-venue">Venue<select id="q-venue" name="venue"><option>Still deciding</option>{% for v in venues %}<option>{{ v }}</option>{% endfor %}</select></label>
       </fieldset>
       <fieldset class="q-step" data-step="4">
         <legend>Do you have a budget in mind?</legend>
