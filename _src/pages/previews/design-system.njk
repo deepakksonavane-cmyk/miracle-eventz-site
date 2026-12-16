@@ -1,0 +1,96 @@
+---
+permalink: _src/_previews/design-system.html
+currentUrl: /none
+colours:
+  - {n: Grape, h: "#7B2FF7", r: "Primary buttons on light backgrounds, links, focus ring"}
+  - {n: Grape ink, h: "#4B1A9E", r: "Violet text on light backgrounds"}
+  - {n: Berry, h: "#D81B6A", r: "Decoration only: the band, progress line, timeline. Never text or a button"}
+  - {n: Lemon, h: "#FFD23F", r: "Primary buttons on the band, current page"}
+  - {n: Lime, h: "#A6E22E", r: "Executed event labels only"}
+  - {n: Plum, h: "#1E1433", r: "Text, dark bands, footer"}
+  - {n: Lavender, h: "#F3ECFF", r: "Panels"}
+  - {n: Cream, h: "#FFF9F3", r: "Page background"}
+  - {n: Muted plum, h: "#5E4F7A", r: "Secondary text"}
+  - {n: Cherry (wordmark), h: "#E31C23", r: "The Miracle Eventz wordmark only (decision D02)"}
+---
+{% extends "base.njk" %}
+{% block head %}
+<title>Miracle Candy design system, Phase 1 preview</title>
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block main %}
+<div class="hero on-band" data-stars="16">
+  <div class="wrap">
+    <div class="eyebrow">Design system</div>
+    <h1>Miracle Candy</h1>
+    <p class="lead">One set of colours, type, shapes and motion for every page of miracleevents.net.</p>
+    <div class="btns"><a class="btn primary" href="#colour">Primary on the band</a><a class="btn ghost" href="#type">Secondary on the band</a></div>
+  </div>
+</div>
+<section id="colour">
+  <div class="wrap">
+    <h2>Colour</h2>
+    <div class="swatches">
+      {%- for c in colours %}
+      <div class="swatch"><b style="background:{{ c.h }}"></b><span><strong>{{ c.n }}</strong><br>{{ c.h }}<br>{{ c.r }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section id="wordmark">
+  <div class="wrap">
+    <div class="eyebrow">The wordmark in the candy palette</div>
+    <h2>Cherry red, the one red in the jar</h2>
+    <p class="measure">The wordmark keeps its red, named Cherry here. It is the only red on the site, so it always reads as the brand. Every other colour has one job: grape carries the actions and links on light surfaces, lemon the script line and actions on the band, berry only decorates, lime marks executed events, and the wordmark sits on the calm surfaces between them.</p>
+    <div class="wm-grid">
+      <div class="wm" style="background:#FFF9F3"><span class="wm-mark">Miracle Eventz</span><small>Cream header · 4.51 : 1</small></div>
+      <div class="wm" style="background:#fff;box-shadow:var(--sh-1)"><span class="wm-mark">Miracle Eventz</span><small>White card · 4.71 : 1</small></div>
+      <div class="wm" style="background:#F3ECFF"><span class="wm-mark">Miracle Eventz</span><small>Lavender panel · 4.10 : 1</small></div>
+      <div class="wm" style="background:#1E1433"><span class="wm-mark">Miracle Eventz</span><small style="color:#CFC3EA">Plum footer · 3.70 : 1</small></div>
+      <div class="wm" style="background:#FFD23F"><span class="wm-mark">Miracle Eventz</span><small>Lemon · 3.26 : 1</small></div>
+      <div class="wm wm-no" style="background:var(--band)"><span class="wm-mark">Miracle Eventz</span><small style="color:#fff">Never on the band · 1.23 : 1</small></div>
+    </div>
+    <p class="measure" style="margin-top:18px;font-size:15px;color:var(--muted)">Large-text contrast needs 3 : 1. The wordmark passes on every light and plum surface and fails on grape, berry and the band, so it never sits there.</p>
+    <div class="wm-compose">
+      <div class="wm-head"><span class="wm-mark">Miracle Eventz</span><span class="wm-pills"><i>Services</i><i>Our work</i><i class="on">Weddings</i></span><span class="btn primary btn-sm">Plan your event</span></div>
+      <div class="wm-band"><span class="wm-h">We plan it.</span><span class="wm-s">You feel the magic.</span></div>
+      <div class="wm-foot"><span class="wm-mark">Miracle Eventz</span><span>Plum footer, cherry wordmark</span></div>
+    </div>
+  </div>
+</section>
+<section id="type">
+  <div class="wrap">
+    <h2>Type</h2>
+    <p class="hero-title" style="color:var(--plum);font-size:56px">We plan it.<span class="script" style="color:var(--grape)">You feel the magic.</span></p>
+    <h1>Page title, Fredoka 700</h1>
+    <h2>Section title, Fredoka 700</h2>
+    <h3>Card title, Fredoka 600</h3>
+    <p class="measure">Body text is Karla at 17 pixels on desktop and 16 on phones, with lines kept under about 75 characters so they stay easy to read.</p>
+  </div>
+</section>
+<section style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Buttons and labels on a panel</h2>
+    <div class="btns"><a class="btn primary" href="#type">Primary</a><a class="btn ghost" href="#type">Secondary</a><a class="btn primary btn-sm" href="#type">Small</a></div>
+    <p style="margin-top:26px"><span class="tag real">Executed event · 2026</span> <span class="tag archive">From the archive · 2010</span> <span class="tag concept">Concept</span></p>
+    <ul class="tick"><li>Tick list item on a panel</li><li>Second item, kept short</li></ul>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Cards</h2>
+    <div class="cols">
+      <div class="card"><div class="n">01</div><h3>Card title</h3><p>Short supporting text in muted plum.</p></div>
+      <a class="card" href="#type"><div class="n">02</div><h3>Linked card</h3><p>Lifts slightly on hover.</p></a>
+      <div class="card"><div class="n">03</div><h3>Card title</h3><p>Radius 24, soft plum shadow.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cta on-band">
+  <div class="wrap">
+    <h2>Call-to-action panel</h2>
+    <p>The violet-to-berry band, used once per page, at the end.</p>
+    <div class="btns"><a class="btn primary" href="#colour">Primary</a><a class="btn ghost" href="#colour">Secondary</a></div>
+  </div>
+</section>
+{% endblock %}

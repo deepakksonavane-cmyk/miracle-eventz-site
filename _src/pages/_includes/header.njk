@@ -1,0 +1,48 @@
+{%- set here = currentUrl or page.url -%}
+{%- set inServices = false -%}
+{%- for s in site.services %}{% if s.url == here %}{% set inServices = true %}{% endif %}{% endfor -%}
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="/" aria-label="Miracle Eventz home">Miracle Eventz</a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li>
+          <details data-menu{% if inServices %} class="is-current"{% endif %}>
+            <summary>Services</summary>
+            <ul class="sub">
+              {%- for s in site.services %}
+              <li><a href="{{ s.url }}"{% if s.url == here %} aria-current="page"{% endif %}>{{ s.label }}</a></li>
+              {%- endfor %}
+            </ul>
+          </details>
+        </li>
+        {%- for n in site.nav %}
+        <li><a href="{{ n.url }}"{% if n.url == here %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a class="btn primary btn-sm hdr-cta" href="{{ site.planUrl }}">Plan your event</a>
+    <details class="mnav" data-menu>
+      <summary aria-label="Open the menu">Menu</summary>
+      <div class="mnav-sheet">
+        <nav aria-label="Main (mobile)">
+          <div class="mnav-group">Services</div>
+          <ul class="mnav-sub">
+            {%- for s in site.services %}
+            <li><a href="{{ s.url }}"{% if s.url == here %} aria-current="page"{% endif %}>{{ s.label }}</a></li>
+            {%- endfor %}
+          </ul>
+          <ul>
+            {%- for n in site.nav %}
+            <li><a href="{{ n.url }}"{% if n.url == here %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+        <div class="mnav-actions">
+          <a class="btn primary" href="{{ site.planUrl }}">Plan your event</a>
+          <a class="btn ghost" data-where="menu" href="tel:+919823025557">Call +91 98230 25557</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
