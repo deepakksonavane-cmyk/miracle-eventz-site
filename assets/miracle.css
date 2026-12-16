@@ -497,8 +497,8 @@ dl.facts dd{margin:0}
 .opt input:checked+span,.pick input:checked+span{background:var(--lavender);box-shadow:inset 0 0 0 2.5px var(--grape);color:var(--grape-ink)}
 .opt input:focus-visible+span,.pick input:focus-visible+span{outline:3px solid var(--berry);outline-offset:2px}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font:600 15px/1.3 var(--display);color:var(--plum)}
-.field input,.field textarea{font:400 17px/1.4 var(--body);color:var(--plum);padding:12px 14px;border-radius:12px;border:2px solid var(--line-strong);background:#fff;min-height:48px}
-.field input:focus,.field textarea:focus{outline:3px solid rgba(123,47,247,.35);border-color:var(--grape)}
+.field input,.field textarea,.field select{font:400 17px/1.4 var(--body);color:var(--plum);padding:12px 14px;border-radius:12px;border:2px solid var(--line-strong);background:#fff;min-height:48px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:3px solid rgba(123,47,247,.35);border-color:var(--grape)}
 .field.range output{font:700 28px/1 var(--display);color:var(--grape)}
 .field.range input{padding:0;border:0;min-height:44px;accent-color:var(--grape)}
 .q-error{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#FFE3EC;color:#8A0E3C;font-weight:600}

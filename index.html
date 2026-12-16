@@ -515,54 +515,51 @@
   <div class="wrap">
     <div class="eyebrow">Get started</div>
     <h2>Let's turn your brief into ground reality</h2>
-    <p>Tell us your event type, date, guest count, and budget in seven quick steps — we'll come back with a tailored proposal, no obligation.</p>
+    <p>Tell us what you are planning in five quick steps. Leave the date, audience or budget open if they are not decided.</p>
     <form id="quoteForm" class="quote" action="https://formspree.io/f/mjyvvplb" method="POST" data-quote novalidate>
       <input type="hidden" name="_subject" value="New Quote Request - Miracle Eventz">
-      <div class="q-progress" aria-hidden="true"><span class="q-count">Step <b>1</b> of 7</span><span class="q-bar"><i></i></span></div>
+      <div class="q-progress" aria-hidden="true"><span class="q-count">Step <b>1</b> of 5</span><span class="q-bar"><i></i></span></div>
       <fieldset class="q-step" data-step="1">
         <legend>What are we planning?</legend>
         <p class="q-sub">Pick the closest match — we'll tailor the rest of the questions to it.</p>
         <div class="opt-grid">
           <label class="opt"><input type="radio" name="eventType" value="wedding" required><span><span class="ico" aria-hidden="true">💍</span>Wedding</span></label>
-          <label class="opt"><input type="radio" name="eventType" value="corporate" required><span><span class="ico" aria-hidden="true">🏢</span>Corporate Event</span></label>
-          <label class="opt"><input type="radio" name="eventType" value="milestone" required><span><span class="ico" aria-hidden="true">🎂</span>Milestone Celebration</span></label>
-          <label class="opt"><input type="radio" name="eventType" value="graduation" required><span><span class="ico" aria-hidden="true">🎓</span>Graduation</span></label>
-          <label class="opt"><input type="radio" name="eventType" value="festival" required><span><span class="ico" aria-hidden="true">🎊</span>Festival / Social</span></label>
           <label class="opt"><input type="radio" name="eventType" value="engagement" required><span><span class="ico" aria-hidden="true">💐</span>Engagement</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="corporate" required><span><span class="ico" aria-hidden="true">🏢</span>Corporate event</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="brand-activation" required><span><span class="ico" aria-hidden="true">📣</span>Brand activation</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="marathon" required><span><span class="ico" aria-hidden="true">🏃</span>Marathon or run</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="sports" required><span><span class="ico" aria-hidden="true">🏆</span>Sports event</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="festival" required><span><span class="ico" aria-hidden="true">🎊</span>Festival / public event</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="college" required><span><span class="ico" aria-hidden="true">🎓</span>College event</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="milestone" required><span><span class="ico" aria-hidden="true">🎂</span>Milestone celebration</span></label>
+          <label class="opt"><input type="radio" name="eventType" value="other" required><span><span class="ico" aria-hidden="true">✨</span>Something else</span></label>
         </div>
       </fieldset>
       <fieldset class="q-step" data-step="2">
-        <legend>When's the big day?</legend>
-        <p class="q-sub">A rough date is fine — you can confirm the exact date later.</p>
-        <label class="field" for="q-date">Preferred date<input id="q-date" name="date" type="date" required></label>
+        <legend>What do you need from us?</legend>
+        <p class="q-sub">You can ask for a concept or a plan on its own.</p>
+        <div class="opt-grid">
+          <label class="opt"><input type="radio" name="scope" value="Concept and design only" required><span><span class="ico" aria-hidden="true">💡</span>Concept and design only</span></label>
+          <label class="opt"><input type="radio" name="scope" value="Planning only, without execution" required><span><span class="ico" aria-hidden="true">🗓️</span>Planning only, without execution</span></label>
+          <label class="opt"><input type="radio" name="scope" value="Concept, design and planning, without execution" required><span><span class="ico" aria-hidden="true">🧩</span>Concept, design and planning, without execution</span></label>
+          <label class="opt"><input type="radio" name="scope" value="Everything, including execution" required><span><span class="ico" aria-hidden="true">🎬</span>Everything, including execution</span></label>
+          <label class="opt"><input type="radio" name="scope" value="Not sure yet" required><span><span class="ico" aria-hidden="true">🤔</span>Not sure yet</span></label>
+        </div>
       </fieldset>
       <fieldset class="q-step" data-step="3">
-        <legend>How many guests?</legend>
-        <p class="q-sub">Drag to estimate — exact headcount can wait until closer to the date.</p>
-        <label class="field range" for="q-guests"><output for="q-guests" id="q-guests-out">100 guests</output><input id="q-guests" name="guests" type="range" min="10" max="2000" step="10" value="100"></label>
+        <legend>What is decided so far?</legend>
+        <p class="q-sub">Everything here is optional.</p>
+        <label class="field" for="q-date">Date<input id="q-date" name="date" placeholder="A date, a month, or “flexible”"></label>
+        <label class="field" for="q-guests">Expected audience<select id="q-guests" name="guests"><option value="">Not sure yet</option><option>Under 100</option><option>100 to 500</option><option>500 to 2,000</option><option>2,000 to 5,000</option><option>5,000 to 10,000</option><option>More than 10,000</option></select></label>
+        <label class="field" for="q-venue">Venue<select id="q-venue" name="venue"><option value="">Still deciding</option><option>I already have a venue</option><option>Help me find one</option></select></label>
       </fieldset>
       <fieldset class="q-step" data-step="4">
-        <legend>What's your budget range?</legend>
-        <p class="q-sub">This helps us recommend the right package — nothing is locked in.</p>
-        <div class="chip-pick"><label class="pick"><input type="radio" name="budget" value="Under ₹1,00,000" required><span>Under ₹1,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹1,00,000 – ₹3,00,000" required><span>₹1,00,000 – ₹3,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹3,00,000 – ₹7,00,000" required><span>₹3,00,000 – ₹7,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹7,00,000 – ₹15,00,000" required><span>₹7,00,000 – ₹15,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹15,00,000+" required><span>₹15,00,000+</span></label>
+        <legend>Do you have a budget in mind?</legend>
+        <p class="q-sub">Optional. Continue without choosing if you prefer.</p>
+        <div class="chip-pick"><label class="pick"><input type="radio" name="budget" value="Not decided yet"><span>Not decided yet</span></label><label class="pick"><input type="radio" name="budget" value="Under ₹1,00,000"><span>Under ₹1,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹1,00,000 – ₹3,00,000"><span>₹1,00,000 – ₹3,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹3,00,000 – ₹7,00,000"><span>₹3,00,000 – ₹7,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹7,00,000 – ₹15,00,000"><span>₹7,00,000 – ₹15,00,000</span></label><label class="pick"><input type="radio" name="budget" value="₹15,00,000+"><span>₹15,00,000+</span></label>
         </div>
       </fieldset>
       <fieldset class="q-step" data-step="5">
-        <legend>Venue status</legend>
-        <p class="q-sub">If you need sourcing help, our venue team will send shortlisted options.</p>
-        <div class="opt-grid">
-          <label class="opt"><input type="radio" name="venue" value="have" required><span><span class="ico" aria-hidden="true">✅</span>I already have a venue</span></label>
-          <label class="opt"><input type="radio" name="venue" value="help" required><span><span class="ico" aria-hidden="true">🔍</span>Help me find one</span></label>
-          <label class="opt"><input type="radio" name="venue" value="undecided" required><span><span class="ico" aria-hidden="true">🤔</span>Still deciding</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q-step" data-step="6">
-        <legend>Any add-ons you'd like included?</legend>
-        <p class="q-sub">Select all that apply — this is optional.</p>
-        <div class="chip-pick"><label class="pick"><input type="checkbox" name="addons" value="Catering"><span>Catering</span></label><label class="pick"><input type="checkbox" name="addons" value="Photography &amp; Video"><span>Photography &amp; Video</span></label><label class="pick"><input type="checkbox" name="addons" value="Decor &amp; Florals"><span>Decor &amp; Florals</span></label><label class="pick"><input type="checkbox" name="addons" value="Entertainment / DJ"><span>Entertainment / DJ</span></label><label class="pick"><input type="checkbox" name="addons" value="Transportation"><span>Transportation</span></label><label class="pick"><input type="checkbox" name="addons" value="Invitations &amp; Stationery"><span>Invitations &amp; Stationery</span></label>
-        </div>
-      </fieldset>
-      <fieldset class="q-step" data-step="7">
         <legend>Your details</legend>
         <p class="q-sub">So we know where to send your proposal.</p>
         <label class="field" for="q-name">Full name<input id="q-name" name="name" autocomplete="name" required></label>
