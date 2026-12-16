@@ -3,6 +3,7 @@
   "phoneShown": "+91 98230 25557",
   "whatsapp": "https://wa.me/919823025557?text=Hello%20Miracle%20Eventz%2C%20I%20want%20to%20plan%20an%20event.",
   "services": [
+    {"label": "Planning & experience design", "url": "/event-planning-experience-design.html"},
     {"label": "Weddings", "url": "/wedding-planner-aurangabad.html"},
     {"label": "Corporate events", "url": "/corporate-event-management-aurangabad.html"},
     {"label": "Dealer & retailer meets", "url": "/dealer-meets.html"},
