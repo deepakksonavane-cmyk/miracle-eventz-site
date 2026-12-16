@@ -98,7 +98,7 @@
     // first-paint critical path (mobile LCP).
   }
 
-  /* 4. Seven-step quote form */
+  /* 4. Five-step quote form. Only event type, scope and contact details are required. */
   var f = d.querySelector('[data-quote]');
   if (!f || !w.fetch || !w.FormData) return;
   var steps = f.querySelectorAll('.q-step'), n = steps.length, cur = 0;
@@ -107,18 +107,11 @@
   var done = d.querySelector('.q-done');
   f.classList.add('js-quote');
 
-  var range = f.querySelector('#q-guests'), out = f.querySelector('#q-guests-out');
-  if (range && out) range.addEventListener('input', function () { out.textContent = range.value + ' guests'; });
-
   function val(name) { var el = f.querySelector('[name="' + name + '"]:checked') || f.querySelector('[name="' + name + '"]:not([type=radio]):not([type=checkbox])'); return el ? el.value.trim() : ''; }
-  var msg = {
-    1: 'Choose the type of event to continue.', 2: 'Choose a date to continue.',
-    4: 'Choose a budget range to continue.', 5: 'Choose a venue status to continue.'
-  };
+  var need = { 0: ['eventType', 'Choose the type of event to continue.'], 1: ['scope', 'Choose what you need to continue.'] };
   function check(i) {
-    var s = i + 1;
-    if (msg[s]) return val(['eventType', 'date', '', 'budget', 'venue'][i]) ? '' : msg[s];
-    if (s === 7) {
+    if (need[i]) return val(need[i][0]) ? '' : need[i][1];
+    if (i === n - 1) {
       if (!val('name')) return 'Please enter your name.';
       if (!/\S+@\S+\.\S+/.test(val('email'))) return 'Please enter a valid email.';
       if (val('phone').length < 7) return 'Please enter a phone number.';
@@ -138,9 +131,12 @@
   function fail(m) { err.textContent = m; err.hidden = false; }
   next.addEventListener('click', function () { var m = check(cur); if (m) return fail(m); show(cur + 1, true); });
   back.addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  var pointer = false;   // arrow keys move between choices without jumping ahead
+  f.addEventListener('pointerdown', function () { pointer = true; });
+  f.addEventListener('keydown', function () { pointer = false; });
   f.addEventListener('change', function (e) {
     // a single-choice step moves on by itself once picked
-    if (e.target.type === 'radio' && cur < n - 1) setTimeout(function () { show(cur + 1, true); }, 220);
+    if (e.target.type === 'radio' && pointer && cur < n - 1) setTimeout(function () { show(cur + 1, true); }, 220);
   });
   f.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < n - 1) { e.preventDefault(); next.click(); }
@@ -149,11 +145,10 @@
     e.preventDefault();
     for (var i = 0; i < n; i++) { var m = check(i); if (m) { show(i, true); return fail(m); } }
     var data = new FormData(f);
-    data.set('addons', data.getAll('addons').join(', '));   // same single field as before
     sub.disabled = true; sub.textContent = 'Submitting…';
     fetch(f.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) {
       if (!r.ok) throw new Error('Formspree ' + r.status);
-      var labels = { wedding: 'wedding', corporate: 'corporate event', milestone: 'milestone celebration', graduation: 'graduation', festival: 'festival', engagement: 'engagement' };
+      var labels = { wedding: 'wedding', corporate: 'corporate event', milestone: 'milestone celebration', festival: 'festival', engagement: 'engagement', marathon: 'marathon', sports: 'sports event', college: 'college event', 'brand-activation': 'brand activation' };
       var first = (val('name').split(' ')[0]) || 'there';
       done.querySelector('p').textContent = 'Thanks, ' + first + ' — we\'ve got your ' + (labels[val('eventType')] || 'event') + ' details. A planner will email you at ' + val('email') + ' within one business day.';
       f.hidden = true; done.hidden = false; done.focus();
