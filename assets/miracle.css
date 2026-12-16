@@ -565,6 +565,7 @@ dl.facts dd{margin:0}
   .opt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .opt-grid.one{grid-template-columns:minmax(0,1fr)}
   .opt>span{padding:10px 6px 10px 10px;gap:7px;font-size:15px}
+  .opt .ico{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
   .reveal-armed [data-reveal]{opacity:1;transform:none;transition:none}
@@ -595,3 +596,4 @@ dl.facts dd{margin:0}
 
 /* Error text in the homepage form: the purple panel sets paragraphs to white */
 #enquiry .quote p.q-error{color:#8A0E3C;max-width:none}
+@media(max-width:380px){.opt>span{font-size:14px;gap:6px;padding-left:8px}}
