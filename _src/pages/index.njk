@@ -291,7 +291,7 @@ venues: ["I already have a venue", "Help me find one"]
       <div class="q-progress" aria-hidden="true"><span class="q-count">Step <b>1</b> of 5</span><span class="q-bar"><i></i></span></div>
       <fieldset class="q-step" data-step="1">
         <legend>What are we planning?</legend>
-        <p class="q-sub">Pick the closest match — we'll tailor the rest of the questions to it.</p>
+        <p class="q-sub">Pick the closest match.</p>
         <div class="opt-grid">
           {%- for o in eventTypes %}
           <label class="opt"><input type="radio" name="eventType" value="{{ o.v }}" required><span><span class="ico" aria-hidden="true">{{ o.i }}</span>{{ o.l }}</span></label>
@@ -301,7 +301,7 @@ venues: ["I already have a venue", "Help me find one"]
       <fieldset class="q-step" data-step="2">
         <legend>What do you need from us?</legend>
         <p class="q-sub">You can ask for a concept or a plan on its own.</p>
-        <div class="opt-grid">
+        <div class="opt-grid one">
           {%- for o in scopes %}
           <label class="opt"><input type="radio" name="scope" value="{{ o.v }}" required><span><span class="ico" aria-hidden="true">{{ o.i }}</span>{{ o.v }}</span></label>
           {%- endfor %}
