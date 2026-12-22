@@ -356,7 +356,7 @@ main>section,footer{overflow-x:clip}
 .pgrid{display:grid;gap:12px 22px;grid-template-columns:1fr}
 @media(min-width:700px){.pgrid{grid-template-columns:1fr 1fr}}
 .pgrid div{border-top:1px solid rgba(122,22,56,.15);padding-top:8px}
-.pgrid dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron)}
+.pgrid dt{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A3470A}
 .pgrid dd{margin:4px 0 0;font-size:15px;color:var(--ink)}
 .journey2{margin-top:40px}
 .journey2 h3{font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--wine)}
@@ -2228,7 +2228,7 @@ var gsi=0,gsT=null;
 GS.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g[0];b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',function(){if(gsT){clearInterval(gsT);gsT=null;}gshow(i);});$('#gsw').appendChild(b);});
 function gshow(i){gsi=i;$$('#gscr .gs').forEach(function(x,k){x.classList.toggle('on',k===i);});$$('#gsw button').forEach(function(x,k){x.setAttribute('aria-pressed',k===i?'true':'false');});}
 $('#gparts').innerHTML=MD.gallery.parts.map(function(p){return '<div><b>'+mesc(p[0])+'</b><span>'+mesc(p[1])+'</span></div>';}).join('');
-$('#gpriv').innerHTML='<h4>Privacy and access</h4>'+MD.gallery.privacy.map(function(p){return '<li>'+mesc(p)+'</li>';}).join('');
+$('#gpriv').innerHTML='<li><h4>Privacy and access</h4></li>'+MD.gallery.privacy.map(function(p){return '<li>'+mesc(p)+'</li>';}).join('');
 /* delivery and ownership */
 $('#dflow').innerHTML=MD.deliveryFlow.map(function(f,i){return (i?'<em aria-hidden="true">→</em>':'')+'<span>'+mesc(f)+'</span>';}).join('');
 $('#dgrid').innerHTML=MD.delivery.map(function(d,i){return '<div class="dcard"><span class="i">'+(i+1)+'</span><b>'+mesc(d[0])+'</b><p>'+mesc(d[1])+'</p><span class="who"><strong>Responsible (proposed):</strong> '+mesc(d[2])+'</span><span class="ag">To agree: '+mesc(d[3])+'</span></div>';}).join('');
