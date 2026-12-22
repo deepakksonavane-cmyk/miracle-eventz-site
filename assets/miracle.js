@@ -108,3 +108,13 @@
     });
   });
 })();
+
+/* Links with data-scope (service page) choose the matching option in the brief form they lead to. */
+(function () {
+  var sel = document.querySelector('#brief select[name=scope]');
+  if (!sel) return;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-scope]');
+    if (a) sel.value = a.getAttribute('data-scope');
+  });
+})();

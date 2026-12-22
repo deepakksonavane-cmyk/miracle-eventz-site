@@ -11,6 +11,7 @@ reel:
   - {img: /case-prozone-phase-2-launch-1.jpg, alt: "Prozone Phase II launch on stage, organised by Miracle Eventz", title: "Prozone Phase II launch", year: "circa 2012", tag: archive, url: /work/prozone-phase-2-launch.html}
   - {img: /case-indian-idol-roadshow-2.jpg, alt: "Indian Idol 5 Roadshow, organised by Miracle Eventz", title: "Indian Idol 5 roadshow", year: "2012", tag: archive, url: /work/indian-idol-5-roadshow.html}
 services:
+  - {label: "Event concept, design & planning", url: /event-planning-experience-design.html, c: c-lead, more: "See what you can commission", text: "We conceptualise, design and plan events as well as run them. Commission a concept, a 3D visualisation or a full plan on its own, with or without execution."}
   - {label: Weddings, url: /wedding-planner-aurangabad.html, c: c-berry, text: "Décor, stage, sangeet, rituals and on-ground coordination by one team."}
   - {label: Corporate events, url: /corporate-event-management-aurangabad.html, c: c-grape, text: "Conferences, annual meets, product launches and photo and video coverage."}
   - {label: Dealer & retailer meets, url: /dealer-meets.html, c: c-lemon, text: "Family-day formats, full production and on-ground execution."}
@@ -24,7 +25,7 @@ recent:
 clients: ["Tata Tele Services", "LG India", "Reliance Infocomm", "Spencer's Retail", "Big Bazaar", "DOW Seeds", "Empire Mall (Prozone)", "Encompass", "Wizcraft International", "IOCL", "Ambuja Cement", "Vespa", "RK Associates", "Idea Cellular"]
 faqs:
   - {q: "Do you handle complete event planning?", a: "Yes, we can take an event from initial concept through to on-ground execution and close-out, as a single accountable team."}
-  - {q: "Can we hire only specific services?", a: "Yes. If parts of your event are already handled, we can take on specific pieces, such as production, décor, or on-ground coordination, rather than the full scope."}
+  - {q: "Can we hire only specific services?", a: "Yes. If parts of your event are already handled, we can take on specific pieces, such as production, décor, or on-ground coordination, rather than the full scope. You can also ask for a concept, a design or a plan on its own, without execution."}
   - {q: "Do you work outside our city?", a: "Yes, our work spans multiple cities and states; we plan logistics around wherever the event is happening."}
   - {q: "Can you work with our existing vendors?", a: "Yes. We regularly coordinate with vendors a client has already chosen, alongside our own vendor ecosystem."}
   - {q: "Do you provide production and technical services?", a: "Yes. Production managed end to end: stage, LED, sound and lighting planned to one show plan, coordinated with specialist suppliers and run by our team on the day."}
@@ -43,7 +44,8 @@ eventTypes:
   - {v: milestone, i: "🎂", l: Milestone celebration}
   - {v: other, i: "✨", l: Something else}
 scopes:
-  - {v: "Concept and design only", i: "💡"}
+  - {v: "Concept only", i: "💡"}
+  - {v: "Design and visualisation only", i: "🎨"}
   - {v: "Planning only, without execution", i: "🗓️"}
   - {v: "Concept, design and planning, without execution", i: "🧩"}
   - {v: "Everything, including execution", i: "🎬"}
@@ -70,8 +72,8 @@ venues: ["I already have a venue", "Help me find one"]
       <div class="hero-facts"><div>1998<span>Founded</span></div></div>
     </div>
     <div class="hero-photos" data-drift>
-      <a class="hp hp-1" href="/work/state-level-sports-festival.html"><img src="/hero-poster-sports-festival.jpg" alt="State-Level Sports Festival, organised by Miracle Eventz" width="540" height="960" fetchpriority="high" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>State-Level Sports Festival</span></a>
-      <a class="hp hp-2" href="/work/grand-welcome-procession.html"><img src="/hero-poster-welcome-procession.jpg" alt="Grand Welcome Procession, organised by Miracle Eventz" width="540" height="960" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>Grand Welcome Procession</span></a>
+      <a class="hp hp-1" href="/work/state-level-sports-festival.html"><img src="/hero-poster-sports-festival.jpg" alt="State-Level Sports Festival, organised by Miracle Eventz" width="540" height="960" fetchpriority="high" decoding="async"><span class="hp-cap"><span class="tag real">Executed case study · 2026</span>State-Level Sports Festival</span></a>
+      <a class="hp hp-2" href="/work/grand-welcome-procession.html"><img src="/hero-poster-welcome-procession.jpg" alt="Grand Welcome Procession, organised by Miracle Eventz" width="540" height="960" decoding="async"><span class="hp-cap"><span class="tag real">Executed case study · 2026</span>Grand Welcome Procession</span></a>
     </div>
   </div>
 </div>
@@ -79,10 +81,10 @@ venues: ["I already have a venue", "Help me find one"]
 <section id="what-we-do">
   <div class="wrap">
     <div class="eyebrow">What we do</div>
-    <h2>Weddings, corporate events, brand activations and public events</h2>
+    <h2>From event concept and design to planning and production</h2>
     <div class="services-grid">
       {%- for s in services %}
-      <a class="svc {{ s.c }}" href="{{ s.url }}" data-reveal><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">See {{ s.label | lower }}</span></a>
+      <a class="svc {{ s.c }}" href="{{ s.url }}" data-reveal><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">{% if s.more %}{{ s.more }}{% else %}See {{ s.label | lower }}{% endif %}</span></a>
       {%- endfor %}
     </div>
   </div>
@@ -97,7 +99,7 @@ venues: ["I already have a venue", "Help me find one"]
     <div class="reel-track">
       {%- for r in reel %}
       <a class="reel-item" href="{{ r.url }}">
-        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed event{% else %}From the archive{% endif %} · {{ r.year }}</span>
+        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed case study{% else %}From the archive{% endif %} · {{ r.year }}</span>
         <img src="{{ r.img }}" alt="{{ r.alt }}" width="600" height="450" loading="lazy" decoding="async">
         <span class="reel-cap">{{ r.title }}</span>
       </a>
@@ -115,7 +117,7 @@ venues: ["I already have a venue", "Help me find one"]
     <div class="recent-grid">
       {%- for r in recent %}
       <a class="recent-card" href="{{ r.url }}" data-reveal>
-        <span class="tag real">Executed event · 2026</span>
+        <span class="tag real">Executed case study · 2026</span>
         <img src="{{ r.img }}" alt="{{ r.alt }}" width="640" height="480" loading="lazy" decoding="async">
         <span class="rc-body"><strong>{{ r.title }}</strong><span>{{ r.lead }}</span></span>
       </a>
@@ -223,8 +225,8 @@ venues: ["I already have a venue", "Help me find one"]
         <p class="wed-more"><a href="/wedding-planner-aurangabad.html">Wedding planning in Chhatrapati Sambhajinagar</a> · <a href="/wedding-concepts/">All wedding concepts</a></p>
       </div>
       <div class="concept-list">
-        <a href="/soneri/"><span class="media"><img src="/assets/wedding/card-soneri-480.webp" alt="SONERI wedding concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept</span></span><span class="body"><strong>SONERI · Mehendi and Sangeet</strong></span></a>
-        <a href="/golden-bloom/"><span class="media"><img src="/assets/wedding/card-golden-bloom-480.webp" alt="The Golden Bloom reception concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept</span></span><span class="body"><strong>The Golden Bloom · Reception</strong></span></a>
+        <a href="/soneri/"><span class="media"><img src="/assets/wedding/card-soneri-480.webp" alt="SONERI wedding concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept visualisation</span></span><span class="body"><strong>SONERI · Mehendi and Sangeet</strong></span></a>
+        <a href="/golden-bloom/"><span class="media"><img src="/assets/wedding/card-golden-bloom-480.webp" alt="The Golden Bloom reception concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept visualisation</span></span><span class="body"><strong>The Golden Bloom · Reception</strong></span></a>
       </div>
     </div>
   </div>
