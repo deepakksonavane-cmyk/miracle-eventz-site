@@ -16,6 +16,7 @@ services:
   - {label: Dealer & retailer meets, url: /dealer-meets.html, c: c-lemon, text: "Family-day formats, full production and on-ground execution."}
   - {label: Brand activation, url: /brand-activation-agency-aurangabad.html, c: c-orange, text: "Roadshows, mall activations, product launches and promotional campaigns."}
   - {label: Government & public events, url: /government-sports-cultural-events.html, c: c-lime, text: "State-level sports and cultural events: stadium zones, branding, décor, AV and on-ground operations."}
+  - {label: "Event concept, design & planning", url: /event-planning-experience-design.html, c: c-sky, more: "Explore concept & planning", text: "Turn an event brief into a concept, visualised experience and executable plan — with or without execution."}
   - {label: Presentations & proposals, url: /presentation-making-for-events.html, c: c-sky, text: "Presentations, concept decks and proposals, designed by the team that produces the events."}
 recent:
   - {url: /work/state-level-sports-festival.html, img: /hero-poster-sports-festival.jpg, alt: "State-Level Sports Festival, organised by Miracle Eventz", title: "State-Level Sports Festival", lead: "2026 | State-level sports & cultural festival | Two-day event, 19–20 February"}
@@ -79,10 +80,10 @@ venues: ["I already have a venue", "Help me find one"]
 <section id="what-we-do">
   <div class="wrap">
     <div class="eyebrow">What we do</div>
-    <h2>Weddings, corporate events, brand activations and public events</h2>
+    <h2>From event concept and design to planning and production</h2>
     <div class="services-grid">
       {%- for s in services %}
-      <a class="svc {{ s.c }}" href="{{ s.url }}" data-reveal><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">See {{ s.label | lower }}</span></a>
+      <a class="svc {{ s.c }}" href="{{ s.url }}" data-reveal><h3>{{ s.label }}</h3><p>{{ s.text }}</p><span class="more">{% if s.more %}{{ s.more }}{% else %}See {{ s.label | lower }}{% endif %}</span></a>
       {%- endfor %}
     </div>
   </div>
