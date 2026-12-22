@@ -71,8 +71,8 @@ venues: ["I already have a venue", "Help me find one"]
       <div class="hero-facts"><div>1998<span>Founded</span></div></div>
     </div>
     <div class="hero-photos" data-drift>
-      <a class="hp hp-1" href="/work/state-level-sports-festival.html"><img src="/hero-poster-sports-festival.jpg" alt="State-Level Sports Festival, organised by Miracle Eventz" width="540" height="960" fetchpriority="high" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>State-Level Sports Festival</span></a>
-      <a class="hp hp-2" href="/work/grand-welcome-procession.html"><img src="/hero-poster-welcome-procession.jpg" alt="Grand Welcome Procession, organised by Miracle Eventz" width="540" height="960" decoding="async"><span class="hp-cap"><span class="tag real">Executed event · 2026</span>Grand Welcome Procession</span></a>
+      <a class="hp hp-1" href="/work/state-level-sports-festival.html"><img src="/hero-poster-sports-festival.jpg" alt="State-Level Sports Festival, organised by Miracle Eventz" width="540" height="960" fetchpriority="high" decoding="async"><span class="hp-cap"><span class="tag real">Executed case study · 2026</span>State-Level Sports Festival</span></a>
+      <a class="hp hp-2" href="/work/grand-welcome-procession.html"><img src="/hero-poster-welcome-procession.jpg" alt="Grand Welcome Procession, organised by Miracle Eventz" width="540" height="960" decoding="async"><span class="hp-cap"><span class="tag real">Executed case study · 2026</span>Grand Welcome Procession</span></a>
     </div>
   </div>
 </div>
@@ -98,7 +98,7 @@ venues: ["I already have a venue", "Help me find one"]
     <div class="reel-track">
       {%- for r in reel %}
       <a class="reel-item" href="{{ r.url }}">
-        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed event{% else %}From the archive{% endif %} · {{ r.year }}</span>
+        <span class="tag {{ r.tag }}">{% if r.tag == 'real' %}Executed case study{% else %}From the archive{% endif %} · {{ r.year }}</span>
         <img src="{{ r.img }}" alt="{{ r.alt }}" width="600" height="450" loading="lazy" decoding="async">
         <span class="reel-cap">{{ r.title }}</span>
       </a>
@@ -116,7 +116,7 @@ venues: ["I already have a venue", "Help me find one"]
     <div class="recent-grid">
       {%- for r in recent %}
       <a class="recent-card" href="{{ r.url }}" data-reveal>
-        <span class="tag real">Executed event · 2026</span>
+        <span class="tag real">Executed case study · 2026</span>
         <img src="{{ r.img }}" alt="{{ r.alt }}" width="640" height="480" loading="lazy" decoding="async">
         <span class="rc-body"><strong>{{ r.title }}</strong><span>{{ r.lead }}</span></span>
       </a>
@@ -224,8 +224,8 @@ venues: ["I already have a venue", "Help me find one"]
         <p class="wed-more"><a href="/wedding-planner-aurangabad.html">Wedding planning in Chhatrapati Sambhajinagar</a> · <a href="/wedding-concepts/">All wedding concepts</a></p>
       </div>
       <div class="concept-list">
-        <a href="/soneri/"><span class="media"><img src="/assets/wedding/card-soneri-480.webp" alt="SONERI wedding concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept</span></span><span class="body"><strong>SONERI · Mehendi and Sangeet</strong></span></a>
-        <a href="/golden-bloom/"><span class="media"><img src="/assets/wedding/card-golden-bloom-480.webp" alt="The Golden Bloom reception concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept</span></span><span class="body"><strong>The Golden Bloom · Reception</strong></span></a>
+        <a href="/soneri/"><span class="media"><img src="/assets/wedding/card-soneri-480.webp" alt="SONERI wedding concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept visualisation</span></span><span class="body"><strong>SONERI · Mehendi and Sangeet</strong></span></a>
+        <a href="/golden-bloom/"><span class="media"><img src="/assets/wedding/card-golden-bloom-480.webp" alt="The Golden Bloom reception concept title screen" width="480" height="270" loading="lazy" decoding="async"><span class="tag concept">Concept visualisation</span></span><span class="body"><strong>The Golden Bloom · Reception</strong></span></a>
       </div>
     </div>
   </div>
