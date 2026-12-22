@@ -56,7 +56,7 @@ Performance / Accessibility / Best Practices / SEO.
 
 ## 4. Faults found and fixed
 
-- **Department name:** it had been removed from the templates, but four built pages still showed it. Those pages are what visitors receive. No text reference remains in the site files or templates.
+- **Department name:** it had been removed from the templates, but two built pages (Our Work and Government events) still showed it. Built pages are what visitors receive. No text reference remains in the site files or templates.
 - **Golden Bloom:** the page scrolled itself to chapter four on phones with reduced motion on. One button did nothing, and one menu link opened the wrong chapter. 3D scenes now start only when a visitor approaches them.
 - **Case studies:** the key facts under each title were unreadable on ten pages.
 - **Structured data:** breadcrumbs now match the visible trail on case studies, stories and service pages. The presentations page no longer declares a second business entity. The reviews page no longer calls itself a contact page.
