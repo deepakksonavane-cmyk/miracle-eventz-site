@@ -197,6 +197,9 @@ section.cta :focus-visible{outline-color:#fff}
 .svc:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:var(--sh-2)}
 .svc.c-grape{background:#E9DDFF}.svc.c-berry{background:#FFD9E8}.svc.c-lemon{background:#FFF0B3}
 .svc.c-lime{background:#E5F6C7}.svc.c-sky{background:#D7F1FA}.svc.c-orange{background:#FFE1CC}
+/* Lead tile: concept, design and planning, full width above the event types */
+.svc.c-lead{grid-column:1/-1;min-height:0;background:linear-gradient(120deg,#E9DDFF,#FFD9E8 60%,#FFF0B3)}
+.svc.c-lead h3{font-size:clamp(24px,2.6vw,30px)}.svc.c-lead p{font-size:18px;max-width:40em}.svc.c-lead .more{margin-top:8px}
 
 /* ---------- Design system reference page ---------- */
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:20px}
@@ -305,6 +308,8 @@ dl.facts dd{margin:0}
 .msg-form .field{display:flex;flex-direction:column;gap:6px;font:600 16px/1.3 var(--display);color:var(--plum)}
 .msg-form input,.msg-form textarea{font:400 17px/1.4 var(--body);color:var(--plum);padding:12px 14px;border-radius:12px;border:2px solid var(--line-strong);background:#fff;min-height:48px}
 .msg-form input:focus,.msg-form textarea:focus{outline:3px solid rgba(123,47,247,.35);border-color:var(--grape)}
+.msg-form select{font:400 17px/1.4 var(--body);color:var(--plum);padding:12px 14px;border-radius:12px;border:2px solid #857A9C;background:#fff;min-height:50px;width:100%}
+.msg-form select:focus{outline:3px solid rgba(123,47,247,.35);border-color:var(--grape)}
 .msg-form .btn{justify-self:start}
 .form-error{margin:0;padding:10px 14px;border-radius:12px;background:#FFE3EC;color:#8A0E3C;font-weight:600}
 .form-done{margin:18px 0 0;background:var(--lavender);border-radius:var(--r-card);padding:24px;font:700 18px/1.4 var(--display);color:var(--plum)}

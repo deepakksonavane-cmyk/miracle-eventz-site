@@ -73,10 +73,12 @@ permalink: contact.html
 </div></section>
 <section id="message"><div class="wrap narrow">
   <h2>Send us a message</h2>
+  <p>Have a brief already? The <a href="/event-planning-experience-design.html#brief">event brief form</a> asks the right questions for a concept, a design or a plan.</p>
   <form class="msg-form" action="https://formspree.io/f/mjyvvplb" method="POST" data-ajax data-label="contact_form" data-sending="Sending…" data-done="Thanks — your message is in. A planner will reply within one business day.">
     <input type="hidden" name="_subject" value="New Contact Form Submission - Miracle Eventz">
     <label class="field" for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
     <label class="field" for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+    <label class="field" for="c-scope">What do you need? (optional)<select id="c-scope" name="scope"><option value="">Choose one</option><option>Concept and design only</option><option>Planning only, without execution</option><option>Concept, design and planning, without execution</option><option>Everything, including execution</option><option>Not sure yet</option></select></label>
     <label class="field" for="c-msg">Message<textarea id="c-msg" name="message" rows="5" required placeholder="Tell us a bit about your event..."></textarea></label>
     <p class="form-error" role="alert" hidden>Something went wrong sending your message — please try again, or email us directly.</p>
     <button type="submit" class="btn primary">Send message</button>
