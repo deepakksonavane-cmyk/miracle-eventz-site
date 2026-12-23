@@ -1,0 +1,106 @@
+/* =========================================================
+   VTM27 Client Preview — opening experience
+   v0.2 identity: ink background, volt/aqua/blaze, Anton + Inter (Khand + Noto for Marathi).
+   CSS + SVG only. Shown only when JavaScript is running (html.js); otherwise the presentation shows directly.
+   ========================================================= */
+.intro{display:none}
+html.js .intro{display:flex}
+html.js body.intro-done .intro{display:none}
+.intro{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 90% at 50% 110%,#141c2a 0%,#0b0f15 55%,#07090d 100%);color:var(--tx);
+  flex-direction:column;overflow:hidden;padding:calc(14px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))}
+body.intro-open{overflow:hidden}
+.intro.leaving{opacity:0;transform:scale(1.015);transition:opacity .55s ease,transform .55s ease;pointer-events:none}
+
+/* top row: wordmark, language switch, skip */
+.intro-top{position:relative;z-index:3;display:flex;align-items:center;gap:10px}
+.intro-top .mk{font-family:'Anton',Impact,sans-serif;font-size:20px;letter-spacing:.02em}
+.intro-top .mk b{color:var(--volt);font-weight:400}
+.intro-top .grow{flex:1}
+.intro-skip{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(17,23,34,.7);color:var(--mu);font-size:13px;font-weight:600}
+.intro-skip:hover{color:var(--tx);border-color:var(--mu)}
+
+/* background route graphic */
+.intro-art{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.intro-art .grid line{stroke:#1a2332;stroke-width:1}
+.intro-art .base{fill:none;stroke:#F3F6F9;stroke-opacity:.55;stroke-width:1.4;stroke-linecap:round}
+.intro-art .lane{fill:none;stroke-width:3;stroke-linecap:round}
+.intro-art .l5{stroke:var(--k5)} .intro-art .l10{stroke:var(--k10)} .intro-art .l21{stroke:var(--k21)}
+.intro-art .km{fill:#F3F6F9;opacity:0}
+.intro-art .fin{fill:none;stroke:var(--volt);stroke-width:2;opacity:0}
+/* soft shade behind the text column so the route never competes with the words */
+.intro::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,9,13,.55) 0%,rgba(7,9,13,.25) 45%,rgba(7,9,13,0) 70%)}
+@media (max-width:600px){.intro::after{background:linear-gradient(180deg,rgba(7,9,13,.35) 0%,rgba(7,9,13,.15) 60%,rgba(7,9,13,0) 100%)}}
+
+/* centre composition */
+.intro-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1100px;width:100%;margin:0 auto;padding:4vh 0 2vh}
+.intro-kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.intro-kick::before{content:"";width:22px;height:2px;background:var(--volt)}
+.intro-title{margin-top:14px;font-family:'Anton',Impact,sans-serif;font-weight:400;line-height:.9;letter-spacing:.005em}
+.intro-title .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.intro-title .ln > span{display:block}
+.intro-title .l1{font-size:clamp(4.2rem,21vw,11.5rem)}
+.intro-title .l2{font-size:clamp(1.9rem,9.2vw,5.2rem)}
+.intro-title .l2 b{color:var(--volt);font-weight:400}
+.intro-mr{display:none;margin-top:10px;font-family:'VTM Deva Display','Noto Sans Devanagari',sans-serif;font-weight:700;font-size:clamp(1.9rem,7vw,4rem);line-height:1.2;color:var(--tx)}
+html.lang-mr .intro-mr:not(:empty){display:block}
+.intro-meta{margin-top:clamp(16px,3vh,26px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.intro-date{font-family:'Anton','VTM Deva Display',Impact,sans-serif;font-size:clamp(1.25rem,4.2vw,2rem);letter-spacing:.06em;text-transform:uppercase;color:var(--tx)}
+html.lang-mr .intro-date{letter-spacing:0;font-size:clamp(1.35rem,4.6vw,2.2rem)}
+.intro-loc{display:inline-flex;align-items:center;gap:7px;font-size:15px;color:var(--mu)}
+.intro-loc svg{width:16px;height:16px;color:var(--aqua)}
+.intro-cats{margin-top:clamp(14px,2.6vh,22px);display:flex;gap:10px}
+.intro-cats span{min-width:76px;padding:9px 14px;border-radius:12px;border:2px solid var(--c);color:var(--c);font-family:'Anton',Impact,sans-serif;font-size:clamp(1.4rem,4.6vw,2rem);line-height:1;text-align:center;background:rgba(7,9,13,.55)}
+.intro-cta{margin-top:clamp(22px,4vh,36px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.intro-go{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 28px;border-radius:999px;background:var(--volt);color:var(--ink);font-size:16px;font-weight:800;letter-spacing:.01em;box-shadow:0 10px 40px rgba(200,245,58,.22)}
+.intro-go svg{width:20px;height:20px;transition:transform .25s}
+.intro-go:hover svg{transform:translateX(4px)}
+.intro-go:focus-visible,.intro-skip:focus-visible,.intro .lang button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+html.lang-mr .intro-go{font-size:17px;font-weight:700}
+.intro-note{margin-top:18px;max-width:640px;font-size:12px;line-height:1.55;color:var(--dim)}
+.intro:focus{outline:0}
+html.lang-mr .intro-note{font-size:12.5px}
+html.lang-mr .intro-kick{letter-spacing:0;font-size:13.5px;text-transform:none}
+html.lang-mr .intro-skip{font-size:13.5px}
+
+@media (max-width:600px){
+  .intro-top .mk{display:none}
+  .intro-body{justify-content:center;padding:2vh 0 12vh}
+  .intro-cats span{min-width:0;flex:1}
+  .intro-go{width:100%;justify-content:center}
+  .intro-loc{font-size:14px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .intro{overflow-y:auto}
+  .intro-kick{display:none}
+  .intro-body{padding:1vh 0;justify-content:flex-start}
+  .intro-meta{margin-top:8px} .intro-date{font-size:1.25rem} html.lang-mr .intro-date{font-size:1.35rem} .intro-cats{margin-top:8px} .intro-cats span{padding:6px 12px;font-size:1.25rem}
+  .intro-title .l1{font-size:clamp(3rem,12vh,6rem)} .intro-title .l2{font-size:clamp(1.4rem,6vh,3rem)}
+  .intro-mr{font-size:clamp(1.3rem,6vh,2.2rem)}
+  .intro-cta{margin-top:12px} .intro-go{height:46px}
+  .intro-note{display:none}
+  .intro-title{margin-top:4px}
+}
+
+/* ---------- motion: only once the language has been applied (html.intro-run) ---------- */
+html.js .intro .rev{opacity:0;transform:translateY(14px)}
+html.js .intro .intro-title .ln > span{transform:translateY(105%)}
+html.intro-run .intro .rev{opacity:1;transform:none;transition:opacity .6s ease var(--t,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--t,0s)}
+html.intro-run .intro .intro-title .ln > span{transform:none;transition:transform .9s cubic-bezier(.2,.75,.15,1) var(--t,0s)}
+html.js .intro-art .draw{stroke-dasharray:var(--len,3000);stroke-dashoffset:var(--len,3000)}
+html.intro-run .intro-art .draw{stroke-dashoffset:0;transition:stroke-dashoffset var(--d,1.4s) cubic-bezier(.45,.05,.2,1) var(--t,0s)}
+html.intro-run .intro-art .km{opacity:.9;transition:opacity .4s ease var(--t,0s)}
+html.intro-run .intro-art .fin{opacity:1;transition:opacity .6s ease 2.5s}
+.intro-skip{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .intro .rev,html.js .intro .intro-title .ln > span{opacity:1!important;transform:none!important;transition:none!important}
+  html.js .intro-art .draw{stroke-dashoffset:0!important;transition:none!important}
+  html.js .intro-art .km,html.js .intro-art .fin{opacity:.9!important;transition:none!important}
+  .intro.leaving{transition:none}
+}
+@media (max-height:800px) and (min-width:601px){ .intro-body{padding:1.5vh 0 1vh} .intro-cta{margin-top:20px} .intro-note{margin-top:12px} }
+@media (min-width:601px) and (max-height:820px){
+  html.lang-mr .intro-title .l1{font-size:min(clamp(4.2rem,21vw,11.5rem),16vh)}
+  html.lang-mr .intro-title .l2{font-size:min(clamp(1.9rem,9.2vw,5.2rem),7.4vh)}
+  html.lang-mr .intro-mr{font-size:min(3rem,5.6vh)}
+}

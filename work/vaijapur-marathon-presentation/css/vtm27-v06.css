@@ -1,0 +1,149 @@
+/* =========================================================
+   VTM27 v0.6 STAGING (image-free, bilingual) — additions to the v0.2/v0.3 design system
+   1. Local fonts (embedded)   2. Language switch   3. Marathi typography (display: Khand 700, body: Noto Sans Devanagari)
+   5. Motion   6. Small fixes   7. v0.5 section upgrades (grouped blocks, chart legends, stacked tables)
+   ========================================================= */
+
+/* ---------- 1. fonts: see fonts.css (embedded, works offline and from file://) ---------- */
+/* Devanagari body */
+
+
+/* ---------- 2. skip link, live region, language switch ---------- */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--volt);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:calc(8px + var(--sat))}
+.lang{display:flex;align-items:center;flex:none;height:38px;padding:3px;border-radius:999px;background:var(--s1);border:1px solid var(--line)}
+.lang button{height:30px;min-width:40px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.02em;transition:background .2s,color .2s}
+.lang button[lang=mr]{font-family:'Noto Sans Devanagari','Nirmala UI','Kohinoor Devanagari','Mangal',sans-serif;font-size:14px;letter-spacing:0;padding:0 12px}
+.lang button[aria-pressed=true]{background:var(--volt);color:var(--ink)}
+.lang button:not([aria-pressed=true]):hover{color:var(--tx);background:var(--s2)}
+.lang .sep{color:var(--dim);font-size:12px;padding:0 1px;user-select:none}
+.lang button:focus-visible{outline-offset:1px}
+/* enlarge the touch target without changing the look */
+.lang button{position:relative}.lang button::after{content:"";position:absolute;inset:-7px -2px}
+.menu-tools{display:flex;gap:6px;align-items:center}
+.fs2{display:none}
+@media (max-width:560px){ .bar #fsBtn{display:none} .fs2{display:grid} }
+@media (max-width:440px){ .bar .cur{visibility:hidden} .bar{gap:8px} .bar .mark{font-size:18px} }
+@media (max-width:370px){ .bar .cnt{display:none} }
+
+/* ---------- 3. Marathi typography (display: Khand 700, body: Noto Sans Devanagari) ---------- */
+html.lang-mr{
+  --fd:'Anton','VTM Deva Display','Nirmala UI','Kohinoor Devanagari',Impact,sans-serif;
+  --fb:'Inter','Noto Sans Devanagari','Nirmala UI','Kohinoor Devanagari','Devanagari Sangam MN','Mangal',system-ui,sans-serif;
+}
+html.lang-mr body{line-height:1.7;font-feature-settings:normal}
+/* Devanagari needs room above and below the headline (shirorekha + matras) and loses its connecting line when tracked */
+html.lang-mr *{letter-spacing:0!important}
+html.lang-mr h2.t{line-height:1.26;font-size:clamp(2.2rem,8vw,5rem);padding-top:.06em}
+html.lang-mr .hero .tagline{line-height:1.25;font-size:clamp(1.45rem,4.8vw,2.6rem)}
+html.lang-mr .statement{line-height:1.4}
+html.lang-mr .finish-hero{line-height:1.02}
+html.lang-mr .close-t{line-height:1.08}
+html.lang-mr .race-hero .who{line-height:1.25;font-size:clamp(1.4rem,4.2vw,2rem)}
+html.lang-mr .camp h3{line-height:1.25}
+html.lang-mr .htl .m .when{line-height:1.3}
+html.lang-mr .menu-h h2{line-height:1.3}
+html.lang-mr h3{line-height:1.45}
+html.lang-mr .lede{line-height:1.75}
+/* small uppercase labels: Devanagari has no capitals, so give it size instead */
+html.lang-mr .kick{font-size:14px;font-weight:600}
+html.lang-mr .tag{font-size:12.5px;font-weight:600;padding:4px 11px 3px;line-height:1.5;white-space:normal;text-align:left}
+html.lang-mr .tags .tag,html.lang-mr .rf-head .tag{white-space:normal}
+html.lang-mr .art-label{font-size:12px}
+html.lang-mr .hero .pre{font-size:13.5px}
+html.lang-mr .journey .ph,html.lang-mr .med-node .k,html.lang-mr .onode .k,html.lang-mr .since-l,html.lang-mr .heads .fv{font-size:12.5px}
+html.lang-mr .spec dt,html.lang-mr .cmp th,html.lang-mr .phase-row span,html.lang-mr .tline .grp,html.lang-mr .legend h3,html.lang-mr .lock,html.lang-mr .camp .w,html.lang-mr .cityc b{font-size:13px}
+html.lang-mr .countdown small,html.lang-mr .wu .min small{font-size:12px}
+html.lang-mr .small{font-size:14.5px}
+html.lang-mr .partner .rk{font-size:12.5px}
+html.lang-mr .note{font-size:15px;line-height:1.75}
+html.lang-mr .logo-ph,html.lang-mr .sp .slot,html.lang-mr .rf-logo{font-size:12px;line-height:1.35}
+html.lang-mr .demo-flag{font-size:11.5px;line-height:1.4}
+html.lang-mr .chk{font-size:13px;line-height:1.55}
+html.lang-mr .fld label{font-size:12px}
+html.lang-mr .bar .cur{font-size:14px}
+html.lang-mr .mgrid a{font-size:15.5px;line-height:1.4}
+html.lang-mr .next-link{font-size:15px}
+/* SVG diagrams: route Devanagari labels to the right faces (CSS beats presentation attributes) */
+html.lang-mr svg [font-family^="Anton"]{font-family:'Anton','VTM Deva Display',sans-serif}
+html.lang-mr svg [font-family^="Inter"]{font-family:'Inter','Noto Sans Devanagari','Nirmala UI',sans-serif}
+html.lang-mr svg text{letter-spacing:0}
+/* hide the English-only brand subtitle tweaks */
+html.lang-mr .hero h1 .l2{line-height:1}
+
+/* ---------- 5. motion ---------- */
+main{transition:opacity .16s ease}
+main.lang-out{opacity:0}
+.race-panel.swap{animation:vtmSwap .38s ease both}
+@keyframes vtmSwap{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+.js .journey li.rv{transition-delay:var(--d,0ms)}
+.race-hero .distbar i{transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.asset{transition:background .25s,border-color .25s,color .25s,transform .25s}
+.asset.on{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){
+  main{transition:none}
+  .race-panel.swap{animation:none}
+  .asset,.asset.on{transition:none;transform:none}
+}
+
+/* ---------- 6. small fixes ---------- */
+.mgrid a{align-items:baseline}
+.kit-list button[aria-pressed=true]{outline:0}
+/* v0.3 defect fixed: at 360px three long no-wrap status tags (S15, S20, S22) pushed the page 11px wider than the screen */
+@media (max-width:520px){ .tag{white-space:normal;text-align:left} }
+/* Marathi brand line under the Latin wordmark (empty, hence hidden, in English) */
+.h1-mr{display:none}
+html.lang-mr .h1-mr:not(:empty){display:block;font-family:var(--fd);font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.3;color:var(--tx);margin:6px 0 2px}
+
+/* ---------- 7. v0.5 section upgrades ---------- */
+/* lettered group headings (S13, S19, S20): break long sections into clear blocks */
+.sec{counter-reset:grp}
+.grp-h{counter-increment:grp;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline;margin:clamp(34px,5vw,52px) 0 16px;padding-top:18px;border-top:1px solid var(--line)}
+.grp-h::before{content:counter(grp,upper-alpha);grid-row:span 2;font-family:var(--fd);font-size:30px;line-height:1;color:var(--volt);min-width:26px}
+.grp-h h3{font-size:clamp(1.12rem,2.4vw,1.32rem);line-height:1.3}
+.grp-h p{grid-column:2;margin-top:4px;font-size:14px;color:var(--mu)}
+.sh + .grp-h,.sh + * .grp-h{margin-top:8px}
+html.lang-mr .grp-h h3{line-height:1.45}
+html.lang-mr .grp-h p{font-size:14.5px;line-height:1.6}
+/* S10: chart legend in HTML so labels stay readable on phones */
+.curve-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.curve-steps li{padding:9px 6px 8px;border-radius:10px;background:var(--s2);border-top:3px solid var(--c);text-align:center;opacity:calc(.55 + var(--o)*.45)}
+.curve-steps b{display:block;font-family:var(--fd);font-weight:400;font-size:18px;line-height:1;color:var(--c)}
+.curve-steps span{display:block;font-size:12.5px;line-height:1.3;color:var(--tx);margin-top:4px}
+html.lang-mr .curve-steps span{font-size:13px}
+@media (max-width:420px){ .curve-steps{gap:4px} .curve-steps li{padding:8px 3px} .curve-steps span{font-size:11.5px} html.lang-mr .curve-steps span{font-size:12px} }
+/* S17: percentages in the legend; no unreadable text inside thin bar segments */
+.mixl .pct{font-family:var(--fd);font-weight:400;font-size:16px;color:var(--tx);min-width:38px}
+.mixl span{font-size:13.5px;line-height:1.35}
+.mix div.narrow{font-size:0}
+@media (min-width:900px){ .mix div.narrow{font-size:11.5px} }
+.funnel small{font-size:12.5px}
+@media (max-width:520px){ .funnel div{min-width:62%} }
+/* stacked tables on phones (S04, S13, S20): each row becomes a card */
+@media (max-width:640px){
+  table.cmp.stack,table.cmp.stack tbody,table.cmp.stack tr,table.cmp.stack td{display:block;width:100%}
+  table.cmp.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.cmp.stack tr{margin:0 0 10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+  table.cmp.stack td{border:0;padding:4px 0}
+  table.cmp.stack td:first-child{width:100%;font-family:var(--fb);font-size:15px;font-weight:700;color:var(--tx);padding-bottom:6px}
+  table.cmp.stack td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin-bottom:1px}
+  html.lang-mr table.cmp.stack td:not(:first-child)::before{font-size:12.5px;text-transform:none}
+}
+/* S17: readable city legend beside/below the schematic map */
+.rings{display:grid;gap:8px;margin-top:12px}
+.ring{padding:10px 12px;border-radius:12px;background:var(--s1);border-left:3px solid var(--rc)}
+.ring b{display:block;font-size:12px;font-weight:800;color:var(--rc);letter-spacing:.06em}
+.ring p{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:14px;color:var(--tx)}
+html.lang-mr .ring b{font-size:13px}
+html.lang-mr .ring p{font-size:14.5px}
+@media (max-width:420px){ .mixl{grid-template-columns:1fr} }
+/* S20: cost-head category label is a label, not a nested card (inherited .heads div rule) */
+.heads .fv{padding:0;border:0;background:none;border-radius:0}
+/* S01 on phones: soften the concept-art road lines so they do not cut through the hero text */
+@media (max-width:600px){ .hero-art{opacity:.55} }
+
+/* ---------- 8. v0.6 ---------- */
+/* S22: company name set in type instead of a logo placeholder box (no logo supplied yet) */
+.me-word{margin-top:20px;font-family:'Anton',Impact,sans-serif;font-size:30px;line-height:1;letter-spacing:.04em;color:var(--tx)}
+/* S10: header row without the fitness logo box */
+.rf-head{gap:8px;flex-wrap:wrap}

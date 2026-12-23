@@ -611,3 +611,14 @@ dl.facts dd{margin:0}
 .prose h2:not(:first-child){margin-top:40px}
 .prose li+li{margin-top:8px}
 .prose h3{margin:26px 0 6px;font-size:21px}
+/* Presentation showcase: dark stage so the presentation's own colours lead */
+#main .pres,.pres{background:#0B0F15;color:#fff;padding-top:clamp(56px,7vw,88px)!important;padding-bottom:clamp(56px,7vw,88px)!important;scroll-margin-top:70px}
+.pres+section{padding-top:clamp(48px,6vw,76px)!important}
+.pres h2{color:#fff}.pres .measure{color:#D6DDE6}
+.pres img{display:block;width:100%;height:auto}
+.pres-cover{display:block;margin-top:28px;border:1px solid rgba(255,255,255,.18);border-radius:20px;overflow:hidden}
+.pres-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 30px}
+.pres-strip a{color:#fff;text-decoration:none;font-weight:600}
+.pres-strip img{border:1px solid rgba(255,255,255,.18);border-radius:14px;margin-bottom:10px}
+.pres-strip a:hover span,.pres-strip a:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.pres-strip{grid-template-columns:1fr 1fr}.pres-strip a:last-child{display:none}}
