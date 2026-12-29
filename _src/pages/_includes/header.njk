@@ -38,7 +38,7 @@
             {%- endfor %}
           </ul>
         </nav>
-        <div class="mnav-actions">
+        <div class="mnav-actions"{% if quietButtons %} data-nosnippet{% endif %}>
           <a class="btn primary" href="{{ site.planUrl }}">Plan your event</a>
           <a class="btn ghost" data-where="menu" href="tel:+919823025557">Call +91 98230 25557</a>
         </div>
